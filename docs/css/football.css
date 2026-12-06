@@ -12,6 +12,35 @@ body {
 	position: relative;
 }
 
+#boundary {
+	position: absolute;
+	border: 2px solid rgba(255,255,255,0.75);
+	left: 40px;
+	top: 64px;
+	right: 40px;
+	bottom: 0px;
+}
+
+#top6yard {
+	position: absolute;
+	border: 2px solid rgba(255,255,255,0.75);
+	border-top-width: 0px;
+	left: 400px;
+	top: 0px;
+	right: 400px;
+	height: 90px;
+}
+
+#top18yard {
+	position: absolute;
+	border: 2px solid rgba(255,255,255,0.75);
+	border-top-width: 0px;
+	left: 200px;
+	top: 0px;
+	right: 200px;
+	height: 270px;
+}
+
 #player {
 	position: absolute;
 	background-image: url('../assets/person_1@2x.png');

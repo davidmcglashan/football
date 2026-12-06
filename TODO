@@ -1,0 +1,13 @@
+- offset clicks so that
+  - full pitch sized div
+  - a click on the screen maps to a co-ord on the pitch div
+  - it moves a player's feet there
+  - no scrollbar - it moves with the player or ball
+
+- convert sprites to SVG for
+  - solid, stripes, hoops, halves, sleeves - two colours
+  - two colour shorts
+  - goalkeeper - one colour
+  - skin tones
+  - hair colour
+  - short, tall, medium sized players
