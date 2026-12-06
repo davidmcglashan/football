@@ -4,6 +4,11 @@
   - it moves a player's feet there
   - no scrollbar - it moves with the player or ball
 
+- graphics
+  - pitch markings - big SVG?
+  - corner flags
+  - grass stripes, squares, checks, etc. with transparent overlays
+
 - convert sprites to SVG for
   - solid, stripes, hoops, halves, sleeves - two colours
   - two colour shorts

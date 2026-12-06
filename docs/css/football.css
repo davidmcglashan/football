@@ -12,6 +12,13 @@ body {
 	position: relative;
 }
 
+#overlay {
+	background-image: url('../assets/pitch-stripe@2x.png');
+	background-position-x: -8px;
+	position: absolute;
+	inset: 0px;
+}
+
 #boundary {
 	position: absolute;
 	border: 2px solid rgba(255,255,255,0.75);
