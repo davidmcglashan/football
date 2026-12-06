@@ -1,3 +1,31 @@
+- kicking
+  - player stops to kick
+- bounding the ball
+  - bounce off the edges
+- bounding the player
+
+- dribbling is slower than running
+- turning too sharply loses the ball
+- sprint dribble knocks the ball in front of the player contantly
+  - sprint clock which runs down
+
+- goals
+
+- goalkeeper
+  - tracks ball left and right
+
+- ball height
+  - shadow sprite
+  - height attribute
+  - height disqualifies a player getting control of it
+    - control
+	- hitting them
+	- header
+
+- ball animation
+
+- z-index mapping to y-pos
+
 - offset clicks so that
   - no scrollbar - it moves with the player or ball
 
