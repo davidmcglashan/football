@@ -37,5 +37,9 @@ const player = {
 		// scale x & y distances to get deltas
 		pl.deltaX = distX / pl.timer
 		pl.deltaY = distY / pl.timer
+	},
+
+	get: ( id ) => {
+		return player.all[0]
 	}
 };

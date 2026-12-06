@@ -1,7 +1,4 @@
 - offset clicks so that
-  - full pitch sized div
-  - a click on the screen maps to a co-ord on the pitch div
-  - it moves a player's feet there
   - no scrollbar - it moves with the player or ball
 
 - graphics

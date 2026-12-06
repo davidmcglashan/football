@@ -29,10 +29,13 @@ const drawloop = {
 		delta = time - drawloop.previousTime;
 		drawloop.previousTime = time;
 
-		// Perform the drawing operation. Schedule more drawing if there are active people.
-		drawloop.drawPeople( delta )
-		window.requestAnimationFrame( drawloop.loop );
+		// Calculate new positions for everything.
+		ball.update( delta )
+		drawloop.drawPlayers( delta )
+		
 
+		// Schedule the next update.
+		window.requestAnimationFrame( drawloop.loop );
 		drawloop.animationDelta -= delta
 		if ( drawloop.animationDelta < 0 ) {
 			drawloop.animationCounter += 1
@@ -41,9 +44,9 @@ const drawloop = {
 	},
 
 	/**
-	 * Drawing loop for people. Returns the number of active people.
+	 * Drawing loop for players
 	 */
-	drawPeople: ( delta ) => {
+	drawPlayers: ( delta ) => {
 		for ( let person of player.all ) {
 			if ( person.timer > 0 ) {
 				// Update the model values to their new positions
