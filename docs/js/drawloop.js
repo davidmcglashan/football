@@ -52,6 +52,8 @@ const drawloop = {
 				// Update the model values to their new positions
 				person.x = person.x - person.deltaX*delta
 				person.y = person.y - person.deltaY*delta
+				person.footX = person.x + person.offsetX
+				person.footY = person.y + person.offsetY
 				person.timer -= delta
 				
 				// Move the sprite's position.

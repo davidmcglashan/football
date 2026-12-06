@@ -33,7 +33,10 @@ const input = {
 	/**
 	 * Call a game function based on a keypress.
 	 */
-	keyMaps: { s: player.moveToMousePointer },
+	keyMaps: { 
+		s: player.moveToMousePointer,
+		d: ball.shoot
+	},
 	keyDown: ( event ) => {
 		let fn = input.keyMaps[event.key]
 		if ( fn ) { 

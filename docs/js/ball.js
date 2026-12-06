@@ -30,10 +30,36 @@ const ball = {
 			ball.deltaX *= ball.rollResistance
 			ball.deltaY *= ball.rollResistance
 
+			// Bounds checks
+			if ( ball.x < -4 ) {
+				ball.x = -4
+				ball.deltaX *= -1
+			}
+			if ( ball.x > 1192 ) {
+				ball.x = 1192
+				ball.deltaX *= -1
+			}
+			if ( ball.y < 0 ) {
+				ball.y = 0
+				ball.deltaY *= -1
+			}
+			if ( ball.y > 900 ) {
+				ball.y = 900
+				ball.deltaY *= -1
+			}
+
 			// Is the ball near a player?
-			for ( let pl of player.all ) {
-				if ( ball.x - pl.x < 8 && ball.y - pl.y - 30 < 8 ) {
-					ball.playerId = pl.id
+			if ( ball.captureClock > 0 ) {
+				ball.captureClock -= 1
+			} else {
+				for ( let pl of player.all ) {
+					let dx = ball.x + ball.offsetX - pl.footX
+					let dy = ball.y + ball.offsetY - pl.footY
+					let d = dx*dx + dy*dy
+					if ( d < 64 ) {
+						ball.playerId = pl.id
+						ball.captureClock = 5
+					}
 				}
 			}
 		}
@@ -49,5 +75,30 @@ const ball = {
 		// Update the model values to their new positions
 		ball.x = pl.x + 2 - (pl.deltaX*100)
 		ball.y = pl.y- (pl.deltaY*100) + 30
-	}
+	},
+
+	/**
+	 * Shoots the ball
+	 */
+	shoot: () => {
+		if ( ball.playerId === null ) {
+			return
+		}
+		
+		// calculate distance to new point
+		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
+		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
+		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
+
+		// scale x & y distances to get deltas
+		ball.deltaX = 0.3 * ( distX / dist )
+		ball.deltaY = 0.3 * ( distY / dist )
+		ball.playerId = null
+
+		// Stop the player
+		let pl = player.all[0]
+		pl.deltaX = 0
+		pl.deltaY = 0
+		pl.timer = 0
+	},
 };
