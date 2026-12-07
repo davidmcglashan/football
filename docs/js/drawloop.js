@@ -32,7 +32,7 @@ const drawloop = {
 		// Calculate new positions for everything.
 		ball.update( delta )
 		drawloop.drawPlayers( delta )
-		
+		goalkeeper.update( delta )
 
 		// Schedule the next update.
 		window.requestAnimationFrame( drawloop.loop );
@@ -48,6 +48,8 @@ const drawloop = {
 	 */
 	drawPlayers: ( delta ) => {
 		for ( let person of player.all ) {
+			player.update()
+			
 			if ( person.timer > 0 ) {
 				// Update the model values to their new positions
 				person.x = person.x - person.deltaX*delta

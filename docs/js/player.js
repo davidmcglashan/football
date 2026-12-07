@@ -39,6 +39,12 @@ const player = {
 		pl.deltaY = distY / pl.timer
 	},
 
+	update: () => {
+		if ( input.latches['s'] ) {
+			player.moveToMousePointer()
+		}
+	},
+
 	get: ( id ) => {
 		return player.all[0]
 	}

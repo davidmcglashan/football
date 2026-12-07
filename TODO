@@ -1,9 +1,3 @@
-- kicking
-  - player stops to kick
-- bounding the ball
-  - bounce off the edges
-- bounding the player
-
 - dribbling is slower than running
 - turning too sharply loses the ball
 - sprint dribble knocks the ball in front of the player contantly

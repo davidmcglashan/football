@@ -5,6 +5,7 @@
 		<link rel="stylesheet" href="css/football.css"/>
 		<script type="text/javascript" src="js/drawloop.js"></script>
 		<script type="text/javascript" src="js/player.js"></script>
+		<script type="text/javascript" src="js/goalkeeper.js"></script>
 		<script type="text/javascript" src="js/ball.js"></script>
 		<script type="text/javascript" src="js/input.js"></script>
 	</head>
@@ -13,13 +14,16 @@
 			<div id="boundary">
 				<div id="top6yard"></div>
 				<div id="top18yard"></div>
+				<div id="topgoalframe"></div>
 			</div>
 			<div id="overlay"></div>
 			<div id="ball"></div>
+			<div id="goalkeeper"></div>
 			<div id="player"></div>
 		</div>
 		<script>
 			player.init()
+			goalkeeper.init()
 			ball.init()
 			drawloop.start()
 			input.init()

@@ -20,6 +20,12 @@ const ball = {
 	 * Drawing loop for the ball
 	 */
 	update: ( delta ) => {
+		// If the kick latch is down we shoot the ball.
+		if ( input.latches['d'] ) {
+			ball.shoot()
+			input.latches['d'] = 0
+		}
+
 		// If the ball 'belongs' to a player it takes their movement values.
 		if ( ball.playerId ) {
 			ball.moveWithPlayer()

@@ -1,9 +1,12 @@
 const input = {
+	latches: {},
+
 	/**
 	 * Initialise the input system. This mostly registers key event listeners.
 	 */
 	init: () => {
 		document.addEventListener( 'keydown', input.keyDown )
+		document.addEventListener( 'keyup', input.keyUp )
 		document.addEventListener( 'mousemove', input.mouseMoved )
 		input.readPitchDimensions()
 	},
@@ -33,14 +36,11 @@ const input = {
 	/**
 	 * Call a game function based on a keypress.
 	 */
-	keyMaps: { 
-		s: player.moveToMousePointer,
-		d: ball.shoot
-	},
 	keyDown: ( event ) => {
-		let fn = input.keyMaps[event.key]
-		if ( fn ) { 
-			fn()
-		}
+		input.latches[event.key] = 1
+	},
+
+	keyUp: ( event ) => {
+		input.latches[event.key] = 0
 	},
 };
