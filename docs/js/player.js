@@ -7,15 +7,15 @@ const player = {
 				id: 'player',
 				moving: 0,
 				animationCounter: 0,
-				x: 450,
-				y: 600,
+				x: 200,
+				y: 200,
 				deltaX: 0,
 				deltaY: 0,
 				walkingSpeed: 0.05,
 				runningSpeed: 0.15,
 				timer: 1,
-				offsetX: 8,
-				offsetY: 42
+				offsetX: -11,
+				offsetY: -42
 			},
 		)
 	},
@@ -24,13 +24,34 @@ const player = {
 	 * Move the current player to the mouse pointer location
 	 */
 	moveToMousePointer: () => { 
+		player.moveToPoint( input.mouse.x - input.pitch.x, input.mouse.y - input.pitch.y )
+	},
+
+	/**
+	 * Move the current player to the goal they are attacking
+	 */
+	moveToGoal: () => { 
+		player.moveToPoint( 600, 80 )
+	},
+
+	/**
+	 * Move the current player towards the ball.
+	 */
+	moveToBall: () => { 
+		player.moveToPoint( ball.x, ball.y )
+	},
+
+	moveToPoint: ( x, y ) => { 
 		let pl = player.all[0]
 
 		// calculate distance to new point
-		let distX = pl.x - input.mouse.x + input.pitch.x + pl.offsetX
-		let distY = pl.y - input.mouse.y + input.pitch.y + pl.offsetY
+		let distX = pl.x - x 
+		let distY = pl.y - y
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
-		
+		if ( dist < 10 ) {
+			return
+		}
+
 		// divide by running speed to get new timer value
 		pl.timer = dist / pl.runningSpeed
 
@@ -39,9 +60,58 @@ const player = {
 		pl.deltaY = distY / pl.timer
 	},
 
-	update: () => {
-		if ( input.latches['s'] ) {
+	update: ( delta ) => {
+		if ( input.latches['a'] ) {
 			player.moveToMousePointer()
+		} else if ( input.latches['z'] ) {
+			player.moveToGoal()
+		} else if ( input.latches['q'] ) {
+			player.moveToBall()
+		}
+
+		for ( let person of player.all ) {
+			if ( person.timer > 0 ) {
+				// Update the model values to their new positions
+				person.x = person.x - person.deltaX*delta
+				person.y = person.y - person.deltaY*delta
+				person.timer -= delta
+				
+				// Move the sprite's position.
+				let div = document.getElementById( person.id )
+				div.style.left = `${person.x + person.offsetX}px`
+				div.style.top = `${person.y + person.offsetY}px`
+				
+				// If there's still further movement to take place we should
+				// update the animation frame.
+				if ( person.deltaX < -0.1 ) {
+					let mod = drawloop.animationCounter % 6
+					if ( mod === 4 ) { mod = 2 }
+					if ( mod === 5 ) { mod = 1 }
+					let offset = 336 + (mod*36)
+					div.style['background-position-x'] = '-' + offset + 'px';
+				} else if( person.deltaX > 0.1 ) {
+					let mod = drawloop.animationCounter % 6
+					if ( mod === 4 ) { mod = 2 }
+					if ( mod === 5 ) { mod = 1 }
+					let offset = 192 + (mod*36)
+					div.style['background-position-x'] = '-' + offset + 'px';
+				} else {
+					let mod = drawloop.animationCounter % 2
+					if ( person.deltaY < 0 ) {
+						if ( mod === 0 ) {
+							div.style['background-position-x'] = '-40px';
+						} else {
+							div.style['background-position-x'] = '-78px';
+						}
+					} else {
+						if ( mod === 0 ) {
+							div.style['background-position-x'] = '-116px';
+						} else {
+							div.style['background-position-x'] = '-154px';
+						}
+					}
+				}
+			}
 		}
 	},
 

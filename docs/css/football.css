@@ -2,6 +2,9 @@ body {
 	background-color: #354;
 	display: flex;
 	justify-content: center;
+	font-family: "Contrail One", sans-serif;
+	font-weight: 400;
+	font-style: normal;
 }
 
 #pitch {
@@ -75,4 +78,22 @@ body {
 	background-image: url('../assets/ball@2x.png');
 	width: 16px;
 	height: 16px;
+}
+
+.marker {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	top: 200px;
+	left: 200px;
+	border: 1px solid black;
+}
+
+#keys {
+	position: absolute;
+	left: 0;
+	top: 0;
+	color: white;
+	list-style-type: none;
+	padding-inline-start: 1rem;
 }

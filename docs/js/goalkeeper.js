@@ -5,8 +5,8 @@ const goalkeeper = {
 	x: 580,
 	y: 60,
 	timer: 1,
-	offsetX: 8,
-	offsetY: 42,
+	offsetX: -11,
+	offsetY: -42,
 	deltaX: 0,
 	deltaY: 0,
 
@@ -21,8 +21,8 @@ const goalkeeper = {
 				
 			// Move the sprite's position.
 			let div = document.getElementById( goalkeeper.id )
-			div.style.left = goalkeeper.x + 'px'
-			div.style.top = goalkeeper.y + 'px'
+			div.style.left = `${goalkeeper.x}px`
+			div.style.top = `${goalkeeper.y}px`
 		}		
 	},
 

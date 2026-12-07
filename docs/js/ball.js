@@ -1,11 +1,11 @@
 const ball = {
 	animationCounter: 0,
-	x: 550,
-	y: 500,
+	x: 300,
+	y: 300,
 	deltaX: 0,
 	deltaY: 0,
-	offsetX: 8,
-	offsetY: 8,
+	offsetX: -8,
+	offsetY: -11,
 	rollResistance: 0.99,
 	playerId: null,
 
@@ -59,10 +59,10 @@ const ball = {
 				ball.captureClock -= 1
 			} else {
 				for ( let pl of player.all ) {
-					let dx = ball.x + ball.offsetX - pl.footX
-					let dy = ball.y + ball.offsetY - pl.footY
+					let dx = ball.x + 8 - pl.x
+					let dy = ball.y + 8 - pl.y
 					let d = dx*dx + dy*dy
-					if ( d < 64 ) {
+					if ( d < 200 ) {
 						ball.playerId = pl.id
 						ball.captureClock = 5
 					}
@@ -71,16 +71,16 @@ const ball = {
 		}
 				
 		// Move the sprite's position.
-		ball.elem.style.left = ball.x + 'px'
-		ball.elem.style.top = ball.y + 'px'
+		ball.elem.style.left =  `${ball.x + ball.offsetX}px`
+		ball.elem.style.top = `${ball.y + ball.offsetY}px`
 	},
 
 	moveWithPlayer: () => {
 		let pl = player.get( ball.playerId )
 
 		// Update the model values to their new positions
-		ball.x = pl.x + 2 - (pl.deltaX*100)
-		ball.y = pl.y- (pl.deltaY*100) + 30
+		ball.x = pl.x - (pl.deltaX*100)
+		ball.y = pl.y - (pl.deltaY*100)
 	},
 
 	/**
