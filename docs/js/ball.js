@@ -2,8 +2,10 @@ const ball = {
 	animationCounter: 0,
 	x: 300,
 	y: 300,
+	z: 100,
 	deltaX: 0,
 	deltaY: 0,
+	deltaZ: 0,
 	offsetX: -8,
 	offsetY: -11,
 	rollResistance: 0.99,
@@ -14,6 +16,7 @@ const ball = {
 	 */
 	init: () => {
 		ball.elem = document.getElementById( 'ball' )
+		ball.shadow = document.getElementById( 'ballshadow' )
 	},
 
 	/**
@@ -21,8 +24,11 @@ const ball = {
 	 */
 	update: ( delta ) => {
 		// If the kick latch is down we shoot the ball.
-		if ( input.latches['d'] ) {
+		if ( input.latches['s'] ) {
 			ball.shoot()
+			input.latches['s'] = 0
+		} else if ( input.latches['d'] ) {
+			ball.pass()
 			input.latches['d'] = 0
 		}
 
@@ -35,6 +41,20 @@ const ball = {
 			ball.y = ball.y - ball.deltaY*delta
 			ball.deltaX *= ball.rollResistance
 			ball.deltaY *= ball.rollResistance
+
+			if ( ball.z > 0 ) {
+				ball.z = ball.z + ball.deltaZ*delta
+				ball.deltaZ = ball.deltaZ - 0.03
+
+				if ( ball.z < 0 ) {
+					ball.deltaZ *= -0.65
+					ball.z = 0.001
+					if ( ball.deltaZ < 0.1 ) {
+						ball.z = 0
+						ball.deltaZ = 0
+					}
+				}
+			}
 
 			// Bounds checks
 			if ( ball.x < -4 ) {
@@ -72,7 +92,9 @@ const ball = {
 				
 		// Move the sprite's position.
 		ball.elem.style.left =  `${ball.x + ball.offsetX}px`
-		ball.elem.style.top = `${ball.y + ball.offsetY}px`
+		ball.elem.style.top = `${ball.y - ball.z + ball.offsetY}px`
+		ball.shadow.style.left =  `${ball.x + ball.z/2 + ball.offsetX + 2}px`
+		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
 	},
 
 	moveWithPlayer: () => {
@@ -87,6 +109,33 @@ const ball = {
 	 * Shoots the ball
 	 */
 	shoot: () => {
+		if ( ball.playerId === null ) {
+			return
+		}
+		
+		// calculate distance to new point
+		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
+		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
+		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
+
+		// scale x & y distances to get deltas
+		ball.deltaX = 0.6 * ( distX / dist )
+		ball.deltaY = 0.6 * ( distY / dist )
+		ball.deltaZ = -0.7
+		ball.z = 0.01
+		ball.playerId = null
+
+		// Stop the player
+		let pl = player.all[0]
+		pl.deltaX = 0
+		pl.deltaY = 0
+		pl.timer = 0
+	},
+
+	/**
+	 * Passes the ball
+	 */
+	pass: () => {
 		if ( ball.playerId === null ) {
 			return
 		}
