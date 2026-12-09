@@ -83,8 +83,13 @@ const ball = {
 					let dy = ball.y + 8 - pl.y
 					let d = dx*dx + dy*dy
 					if ( d < 200 ) {
+						// The ball 'belongs' to this player now
 						ball.playerId = pl.id
 						ball.captureClock = 5
+
+						// Stop any vertical movement
+						ball.deltaZ = 0
+						ball.z = 0
 					}
 				}
 			}

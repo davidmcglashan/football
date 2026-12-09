@@ -17,8 +17,6 @@
   - z-index mapping to y-pos
 
 - ball height
-  - shadow sprite
-  - height attribute
   - height disqualifies a player getting control of it
     - control
 	- hitting them
