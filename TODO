@@ -20,17 +20,9 @@
 	- hitting them
 	- header
 
-- goal frame detection
-  - posts
-  - crossbar
+- putting the ball against or over the crossbar
 
-- goal net detection
-  - behind the goal the ball nestles in the outside of the net
-  - set a flag if the ball goes through the goal
-    - ball nestles in the back of the net
-	- ball nestles in the sides of the net
-
-- reset the ball's position
+- a key to reset the ball's position
 
 - ball animation
 
@@ -41,6 +33,7 @@
   - pitch markings - big SVG?
   - corner flags
   - grass stripes, squares, checks, etc. with transparent overlays
+  - goal net should be two sprites so the ball can go udner the roof of the net
 
 - convert sprites to SVG for
   - solid, stripes, hoops, halves, sleeves - two colours
