@@ -102,10 +102,14 @@ const ball = {
 		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
 	},
 
+	/**
+	 * The ball is in a player's possession and so moves with them.
+	 */
 	moveWithPlayer: () => {
 		let pl = player.get( ball.playerId )
 
-		// Update the model values to their new positions
+		// Update the model values to their new positions. 100 is the dribble distance
+		// in front of the player.
 		ball.x = pl.x - (pl.deltaX*100)
 		ball.y = pl.y - (pl.deltaY*100)
 	},

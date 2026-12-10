@@ -1,10 +1,8 @@
 - shooting 
-  - ball flies immediately towards pointer
   - can be aftertouched by moving the pointer while 's' is down
 
-- dribbling is slower than running
-  - when dribbling, every rapid change of direction increments a counter 
-    - get it high enough you lose control of the ball
+- when dribbling, every rapid change of direction increments a counter 
+  - get it high enough you lose control of the ball
 
 - sprint dribble knocks the ball in front of the player contantly
   - sprint clock which runs down
@@ -21,6 +19,18 @@
     - control
 	- hitting them
 	- header
+
+- goal frame detection
+  - posts
+  - crossbar
+
+- goal net detection
+  - behind the goal the ball nestles in the outside of the net
+  - set a flag if the ball goes through the goal
+    - ball nestles in the back of the net
+	- ball nestles in the sides of the net
+
+- reset the ball's position
 
 - ball animation
 

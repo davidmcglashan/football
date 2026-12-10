@@ -11,7 +11,7 @@ const player = {
 				y: 200,
 				deltaX: 0,
 				deltaY: 0,
-				walkingSpeed: 0.05,
+				dribbleSpeed: 0.11,
 				runningSpeed: 0.15,
 				timer: 1,
 				offsetX: -11,
@@ -53,7 +53,11 @@ const player = {
 		}
 
 		// divide by running speed to get new timer value
-		pl.timer = dist / pl.runningSpeed
+		if ( ball.playerId === pl.id ) {
+			pl.timer = dist / pl.dribbleSpeed
+		} else {
+			pl.timer = dist / pl.runningSpeed
+		}
 
 		// scale x & y distances to get deltas
 		pl.deltaX = distX / pl.timer
@@ -83,13 +87,13 @@ const player = {
 				
 				// If there's still further movement to take place we should
 				// update the animation frame.
-				if ( person.deltaX < -0.1 ) {
+				if ( person.deltaX < -0.05 ) {
 					let mod = drawloop.animationCounter % 6
 					if ( mod === 4 ) { mod = 2 }
 					if ( mod === 5 ) { mod = 1 }
 					let offset = 336 + (mod*36)
 					div.style['background-position-x'] = '-' + offset + 'px';
-				} else if( person.deltaX > 0.1 ) {
+				} else if( person.deltaX > 0.05 ) {
 					let mod = drawloop.animationCounter % 6
 					if ( mod === 4 ) { mod = 2 }
 					if ( mod === 5 ) { mod = 1 }
