@@ -2,7 +2,8 @@ const ball = {
 	boundStates: {
 		ON_PITCH: 0,
 		INSIDE_GOAL: 1,
-		OUTSIDE_GOAL: 2
+		OUTSIDE_GOAL_LEFT: 2,
+		OUTSIDE_GOAL_RIGHT: 3
 	},
 
 	animationCounter: 0,
@@ -130,10 +131,12 @@ const ball = {
 			}
 
 			// If the ball inside the posts then it's inside the goal
-			else if ( ball.x >= 521 && ball.x <= 678 ) {
+			else if ( ball.x < 521 ) {
+				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_LEFT
+			} else if ( ball.x >= 521 && ball.x <= 678 ) {
 				ball.topBoundState = ball.boundStates.INSIDE_GOAL
 			} else {
-				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL
+				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_RIGHT
 			}
 		}
 
@@ -154,23 +157,23 @@ const ball = {
 			return
 		}
 
-		if ( ball.topBoundState === ball.boundStates.OUTSIDE_GOAL ) {
-			// Collision off the back boards (or the top of the screen)
-			if ( ball.y < 0 ) {
-				ball.y = 0
-				ball.deltaY *= -1
-			}
-			// Outside sides
-			if ( ball.x > 515 && ball.deltaX < 0 ) {
-				ball.x = 515
-				ball.deltaX = 0
-				ball.deltaY *= 0.1
-			}
-			if ( ball.x < 684 && ball.deltaX > 0 ) {
-				ball.x = 684
-				ball.deltaX = 0
-				ball.deltaY *= 0.1
-			}
+		// Collision off the back boards (or the top of the screen)
+		if ( ball.y < 0 ) {
+			ball.y = 0
+			ball.deltaX *= 0.5
+			ball.deltaY *= -0.1
+		}
+
+		if ( ball.x > 515 && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
+			ball.x = 515
+			ball.deltaX = 0
+			ball.deltaY *= 0.1
+		}
+
+		if ( ball.x < 684 && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
+			ball.x = 684
+			ball.deltaX = 0
+			ball.deltaY *= 0.1
 		}
 	},
 
