@@ -13,6 +13,7 @@ const player = {
 				deltaY: 0,
 				dribbleSpeed: 0.11,
 				runningSpeed: 0.15,
+				sprintSpeed: 0.22,
 				timer: 1,
 				offsetX: -11,
 				offsetY: -42
@@ -52,14 +53,18 @@ const player = {
 			return
 		}
 
-		// divide by running speed to get new timer value
-		if ( ball.playerId === pl.id ) {
+		// What speed are we moving at? Dribbling is slower than running which is slower than sprinting.
+		// Divide the distance by whichever speed to get new timer value
+		if ( input.latches['s'] ) {
+			pl.timer = dist / pl.sprintSpeed
+		} else if ( ball.playerId === pl.id ) {
 			pl.timer = dist / pl.dribbleSpeed
 		} else {
 			pl.timer = dist / pl.runningSpeed
 		}
 
-		// scale x & y distances to get deltas
+		// scale the timer by the x & y distances to get deltas for each x & y. This is how much the player
+		// moves by per frame.
 		pl.deltaX = distX / pl.timer
 		pl.deltaY = distY / pl.timer
 	},

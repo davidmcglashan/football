@@ -26,12 +26,12 @@ const ball = {
 	 */
 	update: ( delta ) => {
 		// If the kick latch is down we shoot the ball.
-		if ( input.latches['s'] ) {
+		if ( input.latches['d'] ) {
 			ball.shoot()
-			input.latches['s'] = 0
-		} else if ( input.latches['d'] ) {
-			ball.pass()
 			input.latches['d'] = 0
+		} else if ( input.latches['f'] ) {
+			ball.pass()
+			input.latches['f'] = 0
 		} else if ( input.latches['m'] ) {
 			ball.moveToPoint()
 		} else if ( input.latches['h'] ) {
@@ -239,6 +239,10 @@ const ball = {
 		// in front of the player.
 		ball.x = pl.x - (pl.deltaX*100)
 		ball.y = pl.y - (pl.deltaY*100)
+
+		if ( input.latches['s'] ) {
+			ball.tap()
+		}
 	},
 
 	/**
@@ -314,5 +318,23 @@ const ball = {
 		pl.deltaX = 0
 		pl.deltaY = 0
 		pl.timer = 0
+	},
+
+	/**
+	 * Taps the ball out in front of a moving player
+	 */
+	tap: () => {
+		if ( ball.playerId === null ) {
+			return
+		}
+		
+		// scale x & y distances to get deltas
+		let pl = player.get( ball.playerId )
+
+		//ball.x = pl.x - (pl.deltaX*100)
+		//ball.y = pl.y - (pl.deltaY*100)
+		ball.deltaX = 1.25 * pl.deltaX
+		ball.deltaY = 1.25 * pl.deltaY
+		ball.playerId = null
 	},
 };
