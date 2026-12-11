@@ -1,8 +1,6 @@
 - shooting 
   - can be aftertouched by moving the pointer while 's' is down
 
-- CAPS LOCK breaks the keys!
-
 - when dribbling, every rapid change of direction increments a counter 
   - get it high enough you lose control of the ball
 

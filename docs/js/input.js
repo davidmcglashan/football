@@ -37,10 +37,10 @@ const input = {
 	 * Call a game function based on a keypress.
 	 */
 	keyDown: ( event ) => {
-		input.latches[event.key] = 1
+		input.latches[event.key.toLowerCase()] = 1
 	},
 
 	keyUp: ( event ) => {
-		input.latches[event.key] = 0
+		input.latches[event.key.toLowerCase()] = 0
 	},
 };
