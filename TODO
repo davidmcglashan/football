@@ -12,7 +12,6 @@
 
 - player stuff
   - each player is a cylinder and player's can't enter each other
-  - z-index mapping to y-pos
 
 - putting the ball against or over the crossbar
 

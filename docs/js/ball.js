@@ -122,6 +122,7 @@ const ball = {
 		// Move the sprite's position.
 		ball.elem.style.left =  `${ball.x + ball.offsetX}px`
 		ball.elem.style.top = `${ball.y - ball.z + ball.offsetY}px`
+		ball.elem.style.zIndex = Math.floor( ball.y )
 		ball.shadow.style.left =  `${ball.x + ball.z/2 + ball.offsetX + 2}px`
 		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
 	},

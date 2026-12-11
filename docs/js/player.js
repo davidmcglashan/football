@@ -89,6 +89,7 @@ const player = {
 				let div = document.getElementById( person.id )
 				div.style.left = `${person.x + person.offsetX}px`
 				div.style.top = `${person.y + person.offsetY}px`
+				div.style.zIndex = Math.floor( person.y )
 				
 				// If there's still further movement to take place we should
 				// update the animation frame.
