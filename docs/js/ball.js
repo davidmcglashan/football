@@ -1,11 +1,4 @@
 const ball = {
-	boundStates: {
-		ON_PITCH: 0,
-		INSIDE_GOAL: 1,
-		OUTSIDE_GOAL_LEFT: 2,
-		OUTSIDE_GOAL_RIGHT: 3
-	},
-
 	animationCounter: 0,
 	x: 300,
 	y: 300,
@@ -13,6 +6,7 @@ const ball = {
 	deltaX: 0,
 	deltaY: 0,
 	deltaZ: 0,
+	subjectToGravity: true,
 	offsetX: -8,
 	offsetY: -11,
 	rollResistance: 0.99,
@@ -38,6 +32,12 @@ const ball = {
 		} else if ( input.latches['d'] ) {
 			ball.pass()
 			input.latches['d'] = 0
+		} else if ( input.latches['m'] ) {
+			ball.moveToPoint()
+		} else if ( input.latches['h'] ) {
+			ball.increaseHeight()
+		} else if ( input.latches['g'] ) {
+			ball.subjectToGravity = true
 		}
 
 		// If the ball 'belongs' to a player it takes their movement values.
@@ -50,43 +50,59 @@ const ball = {
 			ball.deltaX *= ball.rollResistance
 			ball.deltaY *= ball.rollResistance
 
-			// If the ball is in the air subject it to gravity.
-			if ( ball.z > 0 ) {
-				ball.z = ball.z + ball.deltaZ*delta
-				ball.deltaZ = ball.deltaZ - 0.03
-
-				// If it's underground make it bounce.
-				if ( ball.z < 0 ) {
-					ball.deltaZ *= -0.65
-					ball.z = 0.001
-					if ( ball.deltaZ < 0.1 ) {
-						ball.z = 0
-						ball.deltaZ = 0
-					}
-				}
-			}
-
 			// Is the ball near a player?
 			if ( ball.captureClock > 0 ) {
 				ball.captureClock -= 1
 			} else {
-				for ( let pl of player.all ) {
-					let dx = ball.x + 8 - pl.x
-					let dy = ball.y + 8 - pl.y
-					let d = dx*dx + dy*dy
-					if ( d < 200 ) {
-						// The ball 'belongs' to this player now
-						ball.playerId = pl.id
-						ball.captureClock = 5
+				// Ball must be low enough to collide with a player
+				if ( ball.z < 37 ) {
+					for ( let pl of player.all ) {
+						let dx = ball.x + 8 - pl.x
+						let dy = ball.y + 8 - pl.y
+						let d = dx*dx + dy*dy
 
-						// Stop any vertical movement
-						ball.deltaZ = 0
-						ball.z = 0
+						// The ball is close enough to interact with this player.
+						if ( d < 200 ) {
+							ball.captureClock = 5
+
+							// If the ball is above knee height it can't be controlled, but will be knocked ahead of the player
+							if ( ball.z > 10 ) {
+								ball.deltaX = pl.deltaX * 1.5
+								ball.deltaY = pl.deltaY * 1.5
+								ball.subjectToGravity = true
+							} 
+
+							// The ball 'belongs' to this player now
+							else {
+								ball.playerId = pl.id
+								
+								// Stop any vertical movement
+								ball.deltaZ = 0
+								ball.z = 0
+							}
+							return
+						}
 					}
 				}
 			}
 		}
 			
+		// If the ball is in the air subject it to gravity.
+		if ( ball.z > 0 && ball.subjectToGravity ) {
+			ball.z = ball.z + ball.deltaZ*delta
+			ball.deltaZ = ball.deltaZ - 0.03
+
+			// If it's underground make it bounce.
+			if ( ball.z < 0 ) {
+				ball.deltaZ *= -0.65
+				ball.z = 0.001
+				if ( ball.deltaZ < 0.1 ) {
+					ball.z = 0
+					ball.deltaZ = 0
+				}
+			}
+		}
+
 		// Bounds checks
 		ball.topGoalBoundsCheck()
 
@@ -110,47 +126,83 @@ const ball = {
 		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
 	},
 
+	geometry: {
+		TOP_OF_PITCH: 8,
+		TOP_GOAL_LINE: 70,
+		BACK_OF_THE_TOP_NET: 40,
+		OUTSIDE_LEFT_POST: 508.5,
+		INSIDE_LEFT_POST: 520.5,
+		INSIDE_RIGHT_POST: 684.5,
+		OUTSIDE_RIGHT_POST: 696.5,
+		INSIDE_CROSSBAR: 56,
+		OUTSIDE_CROSSBAR: 65
+	},
+
+	boundStates: {
+		ON_PITCH: 0,
+		INSIDE_GOAL: 1,
+		OUTSIDE_GOAL_LEFT: 2,
+		OUTSIDE_GOAL_RIGHT: 3,
+		OVER_THE_BAR: 4,
+	},
+
 	/**
 	 * Checks the ball position and behaviour around the elements at the top of the
 	 * map: the goal nets, the posts, the backboards, etc.
 	 */
 	topGoalBoundsCheck: () => {
 		// Nothing doing if we're still in play!
-		if ( ball.y > 63 ) { 
+		if ( ball.y > ball.geometry.TOP_GOAL_LINE ) { 
 			ball.topBoundState = ball.boundStates.ON_PITCH
 			return
 		}
 
 		// If the ball still thinks it's on the pitch then we might need to update its state.
 		if ( ball.topBoundState === ball.boundStates.ON_PITCH ) {
-			// Hitting either post just bounces the ball back.
-			if ( ( ball.x > 505 && ball.x < 521 ) || ( ball.x > 678 && ball.x < 694 ) ) {
-				ball.deltaY *= -1
-				ball.y = 63
-				return
+			// It's quick and easy to check if the ball is too far left ...
+			if ( ball.x < ball.geometry.OUTSIDE_LEFT_POST ) {
+				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_LEFT
 			}
 
-			// If the ball inside the posts then it's inside the goal
-			else if ( ball.x < 521 ) {
-				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_LEFT
-			} else if ( ball.x >= 521 && ball.x <= 678 ) {
-				ball.topBoundState = ball.boundStates.INSIDE_GOAL
-			} else {
+			// ... or too far right ...
+			else if ( ball.x > ball.geometry.OUTSIDE_RIGHT_POST ) {
 				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_RIGHT
+			}
+
+			// ... or over the top of the bar
+			else if ( ball.z > ball.geometry.OUTSIDE_CROSSBAR ) {
+				ball.topBoundState = ball.boundStates.OVER_THE_BAR
+			}
+
+			// The ball is on track to hit the goal.
+			else {
+				// If it's inside all the inside dimensions then it's in the goal!
+				if ( ball.x > ball.geometry.INSIDE_LEFT_POST && ball.x < ball.geometry.INSIDE_RIGHT_POST && ball.z < ball.geometry.INSIDE_CROSSBAR ) {
+					ball.topBoundState = ball.boundStates.INSIDE_GOAL
+				} 
+				
+				// Failure to miss the goal or go in the goal cleanly means the ball has hit the goal posts or bar.
+				else {
+					ball.deltaY *= -0.8
+					ball.y = ball.geometry.TOP_GOAL_LINE
+
+					// This has no bound state since the ball is still in play, so we return
+					return
+				}
 			}
 		}
 
 		// Inside the goal means a soft collision with the netting.
 		if ( ball.topBoundState === ball.boundStates.INSIDE_GOAL ) {
 			// Back of the net
-			if ( ball.y < 40 ) {
-				ball.y = 40
+			if ( ball.y < ball.geometry.BACK_OF_THE_TOP_NET ) {
+				ball.y = ball.geometry.BACK_OF_THE_TOP_NET
 				ball.deltaY *= -0.05
 				ball.deltaX *= 0.1
 			}
 
 			// Inside sides
-			if ( ball.x < 521 || ball.x > 678 ) {
+			if ( ball.x < ball.geometry.INSIDE_LEFT_POST || ball.x > ball.geometry.INSIDE_RIGHT_POST ) {
 				ball.deltaX = 0
 			}
 
@@ -158,20 +210,20 @@ const ball = {
 		}
 
 		// Collision off the back boards (or the top of the screen)
-		if ( ball.y < 0 ) {
-			ball.y = 0
+		if ( ball.y < ball.geometry.TOP_OF_PITCH ) {
+			ball.y = ball.geometry.TOP_OF_PITCH
 			ball.deltaX *= 0.5
 			ball.deltaY *= -0.1
 		}
 
-		if ( ball.x > 515 && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
-			ball.x = 515
+		if ( ball.x > ball.geometry.OUTSIDE_LEFT_POST && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
+			ball.x = ball.geometry.OUTSIDE_LEFT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
 		}
 
-		if ( ball.x < 684 && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
-			ball.x = 684
+		if ( ball.x < ball.geometry.OUTSIDE_RIGHT_POST && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
+			ball.x = ball.geometry.OUTSIDE_RIGHT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
 		}
@@ -187,6 +239,29 @@ const ball = {
 		// in front of the player.
 		ball.x = pl.x - (pl.deltaX*100)
 		ball.y = pl.y - (pl.deltaY*100)
+	},
+
+	/**
+	 * The ball is in a player's possession and so moves with them.
+	 */
+	moveToPoint: () => {
+		ball.subjectToGravity = true
+		ball.playerId = null
+
+		ball.x = input.mouse.x - input.pitch.x
+		ball.y = input.mouse.y - input.pitch.y
+		ball.deltaX = 0
+		ball.deltaY = 0
+
+		let elem = document.getElementById( 'data' )
+		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
+	},
+
+	increaseHeight: () => {
+		ball.z += 0.2
+		ball.subjectToGravity = false
+		let elem = document.getElementById( 'data' )
+		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
 	},
 
 	/**

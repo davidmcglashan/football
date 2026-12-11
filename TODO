@@ -1,6 +1,8 @@
 - shooting 
   - can be aftertouched by moving the pointer while 's' is down
 
+- CAPS LOCK breaks the keys!
+
 - when dribbling, every rapid change of direction increments a counter 
   - get it high enough you lose control of the ball
 
@@ -14,15 +16,7 @@
   - each player is a cylinder and player's can't enter each other
   - z-index mapping to y-pos
 
-- ball height
-  - height disqualifies a player getting control of it
-    - control
-	- hitting them
-	- header
-
 - putting the ball against or over the crossbar
-
-- a key to reset the ball's position
 
 - ball animation
 
@@ -34,6 +28,7 @@
   - corner flags
   - grass stripes, squares, checks, etc. with transparent overlays
   - goal net should be two sprites so the ball can go udner the roof of the net
+  - goal frame shadow is too tall
 
 - convert sprites to SVG for
   - solid, stripes, hoops, halves, sleeves - two colours

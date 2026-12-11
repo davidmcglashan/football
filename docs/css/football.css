@@ -96,9 +96,10 @@ body {
 }
 
 #keys {
+	font-size: 0.8rem;
 	position: absolute;
 	left: 0;
-	top: 0;
+	top: 5rem;
 	color: white;
 	list-style-type: none;
 	padding-inline-start: 1rem;
