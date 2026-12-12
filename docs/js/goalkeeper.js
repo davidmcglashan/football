@@ -25,16 +25,25 @@ const goalkeeper = {
 	 * Update the goalkeeper.
 	 */
 	update: ( delta ) => {
+		// bx & by stand in for the ball's position. If the ball has a destination then we 
+		// use those values instead
+		let bx = ball.x
+		let by = ball.y
+		if ( ball.destinationX ) {
+			bx = ball.destinationX
+			by = ball.destinationY
+		}
+
 		let nx = goalkeeper.x
 		let speed = goalkeeper.trackSpeed
-		let dx = ball.x - goalkeeper.x
-		let dy = ball.y - goalkeeper.y
+		let dx = bx - goalkeeper.x
+		let dy = by - goalkeeper.y
 		let dsq = dx*dx + dy*dy
 		
 		// First the y-position. This is done by simply trying to scale the ball's y pos
 		// so the goalie is close to the line when the ball is, and stands further out if
 		// the ball is far away.
-		let ny = ball.y - goalkeeper.geometry.TOP_GOAL_LINE
+		let ny = by - goalkeeper.geometry.TOP_GOAL_LINE
 		ny = goalkeeper.geometry.TOP_GOAL_LINE + ny*0.15
 		ny = Math.max( ny, goalkeeper.geometry.TOP_GOAL_LINE )
 		ny = Math.min( ny, goalkeeper.geometry.TOP_CONCERN )
@@ -44,15 +53,15 @@ const goalkeeper = {
 		}
 
 		// Is the ball close enough to do something rash?
-		if ( ball.y < goalkeeper.geometry.TOP_CONCERN ) {
-			nx = ball.x
+		if ( by < goalkeeper.geometry.TOP_CONCERN && ball.playerId === null ) {
+			nx = bx
 			speed = goalkeeper.runningSpeed
 		} 
 
 		// Instead just idly track the ball left and right.
-		{
+		else {
 			// Move left and right with the ball
-			if ( ball.x < goalkeeper.geometry.CENTRE_OF_PITCH ) {
+			if ( bx < goalkeeper.geometry.CENTRE_OF_PITCH ) {
 				nx = Math.max( 
 					goalkeeper.geometry.CENTRE_OF_PITCH - ( goalkeeper.geometry.CENTRE_OF_PITCH - ball.x ) /2,
 					goalkeeper.geometry.INSIDE_LEFT_POST + 10

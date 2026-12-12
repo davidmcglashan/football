@@ -50,6 +50,12 @@ const ball = {
 			ball.deltaX *= ball.rollResistance
 			ball.deltaY *= ball.rollResistance
 
+			let speedSq = (ball.deltaX * ball.deltaX) + (ball.deltaY * ball.deltaY)
+			if ( speedSq < 0.05 ) {
+				ball.destinationX = null
+				ball.destinationY = null
+			}
+
 			// Is the ball near a player?
 			if ( ball.captureClock > 0 ) {
 				ball.captureClock -= 1
@@ -247,7 +253,7 @@ const ball = {
 	},
 
 	/**
-	 * The ball is in a player's possession and so moves with them.
+	 * Move the ball to an arbitrary point.
 	 */
 	moveToPoint: () => {
 		ball.subjectToGravity = true
@@ -280,6 +286,8 @@ const ball = {
 		// calculate distance to new point
 		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
 		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
+		ball.destinationX = ball.x - distX
+		ball.destinationY = ball.y - distY
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 
 		// scale x & y distances to get deltas
@@ -307,6 +315,8 @@ const ball = {
 		// calculate distance to new point
 		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
 		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
+		ball.destinationX = ball.x - distX
+		ball.destinationY = ball.y - distY
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 
 		// scale x & y distances to get deltas
