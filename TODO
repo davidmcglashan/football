@@ -8,7 +8,8 @@
   - sprint clock which runs down
 
 - goalkeeper
-  - tracks ball left and right
+  - approaches when the ball gets near
+  - dives as the ball approaches quickly
 
 - player stuff
   - each player is a cylinder and player's can't enter each other

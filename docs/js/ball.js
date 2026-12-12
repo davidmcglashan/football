@@ -57,8 +57,8 @@ const ball = {
 				// Ball must be low enough to collide with a player
 				if ( ball.z < 37 ) {
 					for ( let pl of player.all ) {
-						let dx = ball.x + 8 - pl.x
-						let dy = ball.y + 8 - pl.y
+						let dx = ball.x - pl.x
+						let dy = ball.y - pl.y
 						let d = dx*dx + dy*dy
 
 						// The ball is close enough to interact with this player.
