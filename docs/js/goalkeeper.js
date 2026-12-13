@@ -47,18 +47,18 @@ const goalkeeper = {
 		{
 			offsetX: -16,
 			offsetY: 0,
-			deltaX: 0.15,
+			deltaX: -0.15,
 			deltaY: 0,
 			duration: 200,
-			spriteOffset: -218,
+			spriteOffset: -264,
 			spriteWidth: 38
 		},{
 			offsetX: -16,
 			offsetY: 0,
-			deltaX: 0.20,
+			deltaX: -0.20,
 			deltaY: 0,
 			duration: 200,
-			spriteOffset: -260,
+			spriteOffset: -306,
 			spriteWidth: 56
 		},{
 			offsetX: 0,
@@ -66,15 +66,15 @@ const goalkeeper = {
 			deltaX: 0,
 			deltaY: 0,
 			duration: 1000,
-			spriteOffset: -260,
-			spriteWidth: 56
+			spriteOffset: -364,
+			spriteWidth: 44
 		}
 	],
 	rightDiveAnimation: [
 		{
 			offsetX: 4,
 			offsetY: 0,
-			deltaX: -0.15,
+			deltaX: 0.15,
 			deltaY: 0,
 			duration: 200,
 			spriteOffset: -114,
@@ -82,7 +82,7 @@ const goalkeeper = {
 		},{
 			offsetX: 0,
 			offsetY: 0,
-			deltaX: -0.20,
+			deltaX: 0.20,
 			deltaY: 0,
 			duration: 200,
 			spriteOffset: -158,
@@ -93,8 +93,8 @@ const goalkeeper = {
 			deltaX: 0,
 			deltaY: 0,
 			duration: 1000,
-			spriteOffset: -158,
-			spriteWidth: 56
+			spriteOffset: -218,
+			spriteWidth: 44
 		}
 	],
 
@@ -144,17 +144,17 @@ const goalkeeper = {
 		ny = Math.min( ny, goalkeeper.geometry.TOP_CONCERN )
 
 		// Is the ball heading towards the goal quickly?
-		if ( ball.deltaY > 0 && dsq < 1000 ) {
+		//if ( ball.deltaY > 0 && dsq < 1000 ) {
 			// goalkeeper.diving = bx < goalkeeper.x ? 1 : 2
 			// goalkeeper.deltaY = 0
 			// goalkeeper.deltaX = 0.4
 			// goalkeeper.timer = 250
 			// goalkeeper.animate( delta )
-			return
-		}
+		//	return
+		//}
 
 		// Is the ball close enough to do something rash?
-		if ( by < goalkeeper.geometry.TOP_CONCERN && ball.playerId === null ) {
+		if ( ball.y > goalkeeper.geometry.TOP_GOAL_LINE && by < goalkeeper.geometry.TOP_CONCERN && ball.playerId === null ) {
 			nx = bx
 			speed = goalkeeper.runningSpeed
 		} 
@@ -184,8 +184,8 @@ const goalkeeper = {
 
 		if ( goalkeeper.timer > 0 ) {
 			// Update the model values to their new positions
-			goalkeeper.x = goalkeeper.x - goalkeeper.deltaX*delta
-			goalkeeper.y = goalkeeper.y - goalkeeper.deltaY*delta
+			goalkeeper.x = goalkeeper.x + goalkeeper.deltaX*delta
+			goalkeeper.y = goalkeeper.y + goalkeeper.deltaY*delta
 			goalkeeper.timer -= delta
 				
 			// Move the sprite's position.
@@ -220,8 +220,8 @@ const goalkeeper = {
 			}
 
 			// Update the model values to their new positions
-			goalkeeper.x = goalkeeper.x - goalkeeper.deltaX*delta
-			goalkeeper.y = goalkeeper.y - goalkeeper.deltaY*delta
+			goalkeeper.x = goalkeeper.x + goalkeeper.deltaX*delta
+			goalkeeper.y = goalkeeper.y + goalkeeper.deltaY*delta
 			
 			// Move the sprite's position.
 			div.style.left = `${goalkeeper.x + goalkeeper.offsetX}px`
@@ -240,8 +240,8 @@ const goalkeeper = {
 
 	moveToPoint: ( x, y, speed ) => { 
 		// calculate distance to new point
-		let distX = goalkeeper.x - x 
-		let distY = goalkeeper.y - y
+		let distX = x - goalkeeper.x
+		let distY = y - goalkeeper.y
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 		if ( dist < 10 ) {
 			return

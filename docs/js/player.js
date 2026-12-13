@@ -46,8 +46,8 @@ const player = {
 		let pl = player.all[0]
 
 		// calculate distance to new point
-		let distX = pl.x - x 
-		let distY = pl.y - y
+		let distX = x - pl.x 
+		let distY = y - pl.y
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 		if ( dist < 10 ) {
 			return
@@ -81,8 +81,8 @@ const player = {
 		for ( let person of player.all ) {
 			if ( person.timer > 0 ) {
 				// Update the model values to their new positions
-				person.x = person.x - person.deltaX*delta
-				person.y = person.y - person.deltaY*delta
+				person.x = person.x + person.deltaX*delta
+				person.y = person.y + person.deltaY*delta
 				person.timer -= delta
 				
 				// Move the sprite's position.
@@ -93,13 +93,13 @@ const player = {
 				
 				// If there's still further movement to take place we should
 				// update the animation frame.
-				if ( person.deltaX < -0.05 ) {
+				if ( person.deltaX > 0.05 ) {
 					let mod = drawloop.animationCounter % 6
 					if ( mod === 4 ) { mod = 2 }
 					if ( mod === 5 ) { mod = 1 }
 					let offset = 336 + (mod*36)
 					div.style['background-position-x'] = '-' + offset + 'px';
-				} else if( person.deltaX > 0.05 ) {
+				} else if( person.deltaX < -0.05 ) {
 					let mod = drawloop.animationCounter % 6
 					if ( mod === 4 ) { mod = 2 }
 					if ( mod === 5 ) { mod = 1 }
@@ -107,7 +107,7 @@ const player = {
 					div.style['background-position-x'] = '-' + offset + 'px';
 				} else {
 					let mod = drawloop.animationCounter % 2
-					if ( person.deltaY < 0 ) {
+					if ( person.deltaY > 0 ) {
 						if ( mod === 0 ) {
 							div.style['background-position-x'] = '-40px';
 						} else {

@@ -45,8 +45,8 @@ const ball = {
 			ball.moveWithPlayer()
 		} else {
 			// Update the ball's x&y values to their new positions
-			ball.x = ball.x - ball.deltaX*delta
-			ball.y = ball.y - ball.deltaY*delta
+			ball.x = ball.x + ball.deltaX*delta
+			ball.y = ball.y + ball.deltaY*delta
 			ball.deltaX *= ball.rollResistance
 			ball.deltaY *= ball.rollResistance
 
@@ -244,8 +244,8 @@ const ball = {
 
 		// Update the model values to their new positions. 100 is the dribble distance
 		// in front of the player.
-		ball.x = pl.x - (pl.deltaX*100)
-		ball.y = pl.y - (pl.deltaY*100)
+		ball.x = pl.x + (pl.deltaX*100)
+		ball.y = pl.y + (pl.deltaY*100)
 
 		if ( input.latches['s'] ) {
 			ball.tap()
@@ -291,8 +291,8 @@ const ball = {
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 
 		// scale x & y distances to get deltas
-		ball.deltaX = 0.6 * ( distX / dist )
-		ball.deltaY = 0.6 * ( distY / dist )
+		ball.deltaX = -0.6 * ( distX / dist )
+		ball.deltaY = -0.6 * ( distY / dist )
 		ball.deltaZ = -0.7
 		ball.z = 0.01
 		ball.playerId = null
@@ -320,8 +320,8 @@ const ball = {
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 
 		// scale x & y distances to get deltas
-		ball.deltaX = 0.3 * ( distX / dist )
-		ball.deltaY = 0.3 * ( distY / dist )
+		ball.deltaX = -0.3 * ( distX / dist )
+		ball.deltaY = -0.3 * ( distY / dist )
 		ball.playerId = null
 
 		// Stop the player
