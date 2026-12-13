@@ -1,3 +1,6 @@
+- programming
+  - deltas should be negative if moving left and up
+
 - shooting 
   - can be aftertouched by moving the pointer while 's' is down
 
@@ -27,6 +30,8 @@
   - grass stripes, squares, checks, etc. with transparent overlays
   - goal net should be two sprites so the ball can go udner the roof of the net
   - goal frame shadow is too tall
+  - pull sprite dimensions out into JSON so they can be generically coded
+  - independent shadows for diving goalkeepers
 
 - convert sprites to SVG for
   - solid, stripes, hoops, halves, sleeves - two colours

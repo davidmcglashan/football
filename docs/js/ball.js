@@ -1,6 +1,6 @@
 const ball = {
 	animationCounter: 0,
-	x: 300,
+	x: 605,
 	y: 300,
 	z: 100,
 	deltaX: 0,

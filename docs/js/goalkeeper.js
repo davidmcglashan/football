@@ -1,7 +1,5 @@
 const goalkeeper = {
 	id: 'goalkeeper',
-	moving: 0,
-	animationCounter: 0,
 	x: 602.5,
 	y: 108,
 	trackSpeed: 0.05,
@@ -11,6 +9,7 @@ const goalkeeper = {
 	offsetY: -42,
 	deltaX: 0,
 	deltaY: 0,
+	diving: 0,
 
 	geometry: {
 		TOP_GOAL_LINE: 70,
@@ -25,6 +24,102 @@ const goalkeeper = {
 	 * Update the goalkeeper.
 	 */
 	update: ( delta ) => {
+		if ( input.latches['o'] ) {
+			input.latches['o'] = false
+			goalkeeper.diving = 1
+			goalkeeper.loadAnimation( goalkeeper.leftDiveAnimation )
+		}
+		if ( input.latches['p'] ) {
+			input.latches['p'] = false
+			goalkeeper.diving = 2
+			goalkeeper.loadAnimation( goalkeeper.rightDiveAnimation )
+		}
+
+		if ( goalkeeper.diving === 0 ) {
+			goalkeeper.trackBall( delta )
+		} else {
+			goalkeeper.animate( delta )
+		}
+	},
+
+	// This describes the frames used when the goalkeeper dives to the left.
+	leftDiveAnimation: [
+		{
+			offsetX: -16,
+			offsetY: 0,
+			deltaX: 0.15,
+			deltaY: 0,
+			duration: 200,
+			spriteOffset: -218,
+			spriteWidth: 38
+		},{
+			offsetX: -16,
+			offsetY: 0,
+			deltaX: 0.20,
+			deltaY: 0,
+			duration: 200,
+			spriteOffset: -260,
+			spriteWidth: 56
+		},{
+			offsetX: 0,
+			offsetY: 0,
+			deltaX: 0,
+			deltaY: 0,
+			duration: 1000,
+			spriteOffset: -260,
+			spriteWidth: 56
+		}
+	],
+	rightDiveAnimation: [
+		{
+			offsetX: 4,
+			offsetY: 0,
+			deltaX: -0.15,
+			deltaY: 0,
+			duration: 200,
+			spriteOffset: -114,
+			spriteWidth: 38
+		},{
+			offsetX: 0,
+			offsetY: 0,
+			deltaX: -0.20,
+			deltaY: 0,
+			duration: 200,
+			spriteOffset: -158,
+			spriteWidth: 56
+		},{
+			offsetX: 0,
+			offsetY: 0,
+			deltaX: 0,
+			deltaY: 0,
+			duration: 1000,
+			spriteOffset: -158,
+			spriteWidth: 56
+		}
+	],
+
+	loadAnimation: ( anim ) => {
+		goalkeeper.animation = anim
+		goalkeeper.animationPhase = 0
+		goalkeeper.setAnimation()
+	},
+
+	setAnimation: () => {
+		let anim = goalkeeper.animation[goalkeeper.animationPhase]
+		if ( !anim ) { 
+			return
+		}
+		goalkeeper.x += anim.offsetX
+		goalkeeper.y += anim.offsetY
+		goalkeeper.deltaX = anim.deltaX
+		goalkeeper.deltaY = anim.deltaY
+		goalkeeper.timer = anim.duration
+	},
+
+	/**
+	 * Track the ball as it moves and adjust the goalkeeper accordingly.
+	 */
+	trackBall: ( delta ) => {
 		// bx & by stand in for the ball's position. If the ball has a destination then we 
 		// use those values instead
 		let bx = ball.x
@@ -50,6 +145,12 @@ const goalkeeper = {
 
 		// Is the ball heading towards the goal quickly?
 		if ( ball.deltaY > 0 && dsq < 1000 ) {
+			// goalkeeper.diving = bx < goalkeeper.x ? 1 : 2
+			// goalkeeper.deltaY = 0
+			// goalkeeper.deltaX = 0.4
+			// goalkeeper.timer = 250
+			// goalkeeper.animate( delta )
+			return
 		}
 
 		// Is the ball close enough to do something rash?
@@ -78,6 +179,9 @@ const goalkeeper = {
 
 		// Animate the goalie sprite if it is currently moving.
 		let div = document.getElementById( goalkeeper.id )
+		div.style.width = '36px'
+		div.style.zIndex = Math.floor(goalkeeper.y)
+
 		if ( goalkeeper.timer > 0 ) {
 			// Update the model values to their new positions
 			goalkeeper.x = goalkeeper.x - goalkeeper.deltaX*delta
@@ -87,7 +191,6 @@ const goalkeeper = {
 			// Move the sprite's position.
 			div.style.left = `${goalkeeper.x + goalkeeper.offsetX}px`
 			div.style.top = `${goalkeeper.y + goalkeeper.offsetY}px`
-			div.style.zIndex = Math.floor(goalkeeper.y)
 
 			// Change the animation frame
 			let mod = drawloop.animationCounter % 2
@@ -98,6 +201,36 @@ const goalkeeper = {
 			}
 		} else {
 			div.style['background-position-x'] = '0px';
+		}
+	},
+
+	animate: ( delta ) => {
+		// Animate the goalie sprite if it is currently moving.
+		let div = document.getElementById( goalkeeper.id )
+		if ( goalkeeper.timer > 0 ) {
+			goalkeeper.timer -= delta
+			if ( goalkeeper.timer <= 0 ) {
+				goalkeeper.animationPhase += 1
+				goalkeeper.setAnimation()
+			}
+			let anim = goalkeeper.animation[ goalkeeper.animationPhase ]
+			if ( !anim ) {
+				goalkeeper.diving = 0
+				return
+			}
+
+			// Update the model values to their new positions
+			goalkeeper.x = goalkeeper.x - goalkeeper.deltaX*delta
+			goalkeeper.y = goalkeeper.y - goalkeeper.deltaY*delta
+			
+			// Move the sprite's position.
+			div.style.left = `${goalkeeper.x + goalkeeper.offsetX}px`
+			div.style.top = `${goalkeeper.y + goalkeeper.offsetY}px`
+			div.style.zIndex = Math.floor(goalkeeper.y)
+
+			// The sprite's frame comes from its animation
+			div.style['background-position-x'] = `${anim.spriteOffset}px`
+			div.style.width = `${anim.spriteWidth}px`
 		}
 	},
 
