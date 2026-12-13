@@ -26,12 +26,12 @@ const ball = {
 	 */
 	update: ( delta ) => {
 		// If the kick latch is down we shoot the ball.
-		if ( input.latches['d'] ) {
+		if ( input.durations['d'] ) {
 			ball.shoot()
-			input.latches['d'] = 0
-		} else if ( input.latches['f'] ) {
+			input.durations['d'] = 0
+		} else if ( input.durations['f'] ) {
 			ball.pass()
-			input.latches['f'] = 0
+			input.durations['f'] = 0
 		} else if ( input.latches['m'] ) {
 			ball.moveToPoint()
 		} else if ( input.latches['h'] ) {
@@ -291,7 +291,10 @@ const ball = {
 	 * Shoots the ball
 	 */
 	shoot: () => {
-		ball.kick( -0.6, -0.7 )
+		// Taps are 100 or less. Full strength at 300ms
+		let duration = Math.min( 400, input.durations['d'] )
+		let power = 0 - Math.max( 0.4, duration / 450 )
+		ball.kick( power, power*1.1 )
 	},
 
 	/**

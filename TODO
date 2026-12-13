@@ -1,14 +1,10 @@
-- programming
-  - deltas should be negative if moving left and up
-
 - shooting 
-  - can be aftertouched by moving the pointer while 's' is down
+  - can be aftertouched by moving the pointer while 'd' is down
 
 - when dribbling, every rapid change of direction increments a counter 
   - get it high enough you lose control of the ball
 
-- sprint dribble knocks the ball in front of the player contantly
-  - sprint clock which runs down
+- sprint clock which runs down
 
 - goalkeeper
   - approaches when the ball gets near

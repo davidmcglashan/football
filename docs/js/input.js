@@ -1,5 +1,6 @@
 const input = {
 	latches: {},
+	durations: {},
 
 	/**
 	 * Initialise the input system. This mostly registers key event listeners.
@@ -34,13 +35,30 @@ const input = {
 	},
 
 	/**
-	 * Call a game function based on a keypress.
+	 * Records the system time of a keypress. Subsequent keypress won't register a fresh
+	 * time until the key is lifted and processed in keyUp()
 	 */
 	keyDown: ( event ) => {
-		input.latches[event.key.toLowerCase()] = 1
+		// Get the latch for this keypress.
+		let key = event.key.toLowerCase()
+		let latch = input.latches[key]
+
+		// Nothing to do if we already have a latch.
+		if ( !latch ) {
+			input.latches[key] = Date.now()
+		}
 	},
 
+	/**
+	 * Processes a key bring lifted by releasing its latch and recording the duration of
+	 * the keypress.
+	 */
 	keyUp: ( event ) => {
-		input.latches[event.key.toLowerCase()] = 0
+		// Calculate the length of the keypress.
+		let key = event.key.toLowerCase()
+		input.durations[key] = Date.now() - input.latches[key]
+
+		// Reset the latch so that subsequent keypresses will register.
+		input.latches[key] = 0
 	},
 };
