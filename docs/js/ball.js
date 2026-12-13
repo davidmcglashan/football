@@ -93,6 +93,18 @@ const ball = {
 			}
 		}
 			
+		// Check collisions with the goalkeepers
+		if ( ball.z < 37 ) {
+			let dx = ball.x - goalkeeper.x
+			let dy = ball.y - goalkeeper.y
+			let d = dx*dx + dy*dy
+
+			// The ball is close enough to interact with this player.
+			if ( d < 500 && ball.deltaY < 0 ) {
+				ball.deltaY *= -0.5
+			}
+		}
+
 		// If the ball is in the air subject it to gravity.
 		if ( ball.z > 0 && ball.subjectToGravity ) {
 			ball.z = ball.z + ball.deltaZ*delta
@@ -279,35 +291,20 @@ const ball = {
 	 * Shoots the ball
 	 */
 	shoot: () => {
-		if ( ball.playerId === null ) {
-			return
-		}
-		
-		// calculate distance to new point
-		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
-		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
-		ball.destinationX = ball.x - distX
-		ball.destinationY = ball.y - distY
-		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
-
-		// scale x & y distances to get deltas
-		ball.deltaX = -0.6 * ( distX / dist )
-		ball.deltaY = -0.6 * ( distY / dist )
-		ball.deltaZ = -0.7
-		ball.z = 0.01
-		ball.playerId = null
-
-		// Stop the player
-		let pl = player.all[0]
-		pl.deltaX = 0
-		pl.deltaY = 0
-		pl.timer = 0
+		ball.kick( -0.6, -0.7 )
 	},
 
 	/**
-	 * Passes the ball
+	 * Passes the ball forward along the ground.
 	 */
 	pass: () => {
+		ball.kick( -0.3, 0 )
+	},
+
+	/**
+	 * Generic kick function. Takes the speed and rise speed of the ball.
+	 */
+	kick: ( speed, rise ) => {
 		if ( ball.playerId === null ) {
 			return
 		}
@@ -315,13 +312,24 @@ const ball = {
 		// calculate distance to new point
 		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
 		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
-		ball.destinationX = ball.x - distX
-		ball.destinationY = ball.y - distY
-		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 
+		// Work out where on the top goal line this ball will go out and
+		// mark this as the destination for the goalkeeper to consider.
+		let ratio = distX / distY
+		let newX = (ball.y - ball.geometry.TOP_GOAL_LINE) * ratio
+		ball.destinationX = ball.x - newX
+		ball.destinationY = ball.geometry.TOP_GOAL_LINE
+		
+		let elem = document.getElementById( 'marker' )
+		elem.style.left = `${ball.destinationX + ball.offsetX}px`
+		elem.style.top = `${ball.destinationY + ball.offsetY}px`
+		
 		// scale x & y distances to get deltas
-		ball.deltaX = -0.3 * ( distX / dist )
-		ball.deltaY = -0.3 * ( distY / dist )
+		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
+		ball.deltaX = speed * ( distX / dist )
+		ball.deltaY = speed * ( distY / dist )
+		ball.deltaZ = rise
+		ball.z = 0.01
 		ball.playerId = null
 
 		// Stop the player

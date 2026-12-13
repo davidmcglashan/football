@@ -86,7 +86,7 @@ body {
 	height: 6px;
 }
 
-.marker {
+#marker {
 	position: absolute;
 	width: 16px;
 	height: 16px;
