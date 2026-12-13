@@ -129,6 +129,9 @@ const goalkeeper = {
 			by = ball.destinationY
 		}
 
+		// This is a very convenient shorthand for the geometry object used a lot in this func.
+		let geo = goalkeeper.geometry
+
 		let nx = goalkeeper.x
 		let speed = goalkeeper.trackSpeed
 		let dx = bx - goalkeeper.x
@@ -138,10 +141,10 @@ const goalkeeper = {
 		// First the y-position. This is done by simply trying to scale the ball's y pos
 		// so the goalie is close to the line when the ball is, and stands further out if
 		// the ball is far away.
-		let ny = by - goalkeeper.geometry.TOP_GOAL_LINE
-		ny = goalkeeper.geometry.TOP_GOAL_LINE + ny*0.15
-		ny = Math.max( ny, goalkeeper.geometry.TOP_GOAL_LINE )
-		ny = Math.min( ny, goalkeeper.geometry.TOP_CONCERN )
+		let ny = by - geo.TOP_GOAL_LINE
+		ny = geo.TOP_GOAL_LINE + ny*0.15
+		ny = Math.max( ny, geo.TOP_GOAL_LINE )
+		ny = Math.min( ny, geo.TOP_CONCERN )
 
 		// Is the ball heading towards the goal quickly?
 		//if ( ball.deltaY > 0 && dsq < 1000 ) {
@@ -154,7 +157,7 @@ const goalkeeper = {
 		//}
 
 		// Is the ball close enough to do something rash?
-		if ( ball.y > goalkeeper.geometry.TOP_GOAL_LINE && by < goalkeeper.geometry.TOP_CONCERN && ball.playerId === null ) {
+		if ( bx > geo.INSIDE_LEFT_POST - 30 && bx < geo.INSIDE_RIGHT_POST + 30 && ball.y > geo.TOP_GOAL_LINE && by < geo.TOP_CONCERN && ball.playerId === null ) {
 			nx = bx
 			speed = goalkeeper.runningSpeed
 		} 
@@ -162,15 +165,15 @@ const goalkeeper = {
 		// Instead just idly track the ball left and right.
 		else {
 			// Move left and right with the ball
-			if ( bx < goalkeeper.geometry.CENTRE_OF_PITCH ) {
+			if ( bx < geo.CENTRE_OF_PITCH ) {
 				nx = Math.max( 
-					goalkeeper.geometry.CENTRE_OF_PITCH - ( goalkeeper.geometry.CENTRE_OF_PITCH - ball.x ) /2,
-					goalkeeper.geometry.INSIDE_LEFT_POST + 10
+					geo.CENTRE_OF_PITCH - ( geo.CENTRE_OF_PITCH - ball.x ) /2,
+					geo.INSIDE_LEFT_POST + 10
 				)
 			} else {
 				nx = Math.min( 
-					goalkeeper.geometry.CENTRE_OF_PITCH + ( ball.x - goalkeeper.geometry.CENTRE_OF_PITCH ) /2,
-					goalkeeper.geometry.INSIDE_RIGHT_POST - 10
+					geo.CENTRE_OF_PITCH + ( ball.x - geo.CENTRE_OF_PITCH ) /2,
+					geo.INSIDE_RIGHT_POST - 10
 				)
 			}
 		}
