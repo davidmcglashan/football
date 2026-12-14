@@ -292,8 +292,10 @@ const ball = {
 	 */
 	shoot: () => {
 		// Taps are 100 or less. Full strength at 300ms
-		let duration = Math.min( 400, input.durations['d'] )
-		let power = 0 - Math.max( 0.4, duration / 450 )
+		let duration = Math.max( 150, Math.min( 300, input.durations['d'] ) )
+		let power = 0 - Math.max( 0.4, duration / 325 )
+		let elem = document.getElementById( 'data' )
+		elem.innerHTML = duration + ' -> ' + power
 		ball.kick( power, power*1.1 )
 	},
 
