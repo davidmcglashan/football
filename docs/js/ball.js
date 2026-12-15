@@ -19,6 +19,7 @@ const ball = {
 	init: () => {
 		ball.elem = document.getElementById( 'ball' )
 		ball.shadow = document.getElementById( 'ballshadow' )
+		ball.viewport = document.getElementById( 'viewport' )
 	},
 
 	/**
@@ -132,8 +133,8 @@ const ball = {
 			ball.x = 1192
 			ball.deltaX *= -1
 		}
-		if ( ball.y > 900 ) {
-			ball.y = 900
+		if ( ball.y > 1800 ) {
+			ball.y = 1800
 			ball.deltaY *= -1
 		}
 
@@ -143,6 +144,11 @@ const ball = {
 		ball.elem.style.zIndex = Math.floor( ball.y )
 		ball.shadow.style.left =  `${ball.x + ball.z/2 + ball.offsetX + 2}px`
 		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
+
+		// Finally, adjust the viewport
+		let offsetY = ball.viewport.getBoundingClientRect().height/2
+		ball.viewport.scrollTop = ball.y - offsetY
+
 	},
 
 	geometry: {

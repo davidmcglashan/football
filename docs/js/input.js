@@ -10,6 +10,7 @@ const input = {
 		document.addEventListener( 'keyup', input.keyUp )
 		document.addEventListener( 'mousemove', input.mouseMoved )
 		input.readPitchDimensions()
+		input.viewport = document.getElementById( 'viewport' )
 	},
 
 	/**
@@ -18,8 +19,8 @@ const input = {
 	 */
 	pitch: { x:0, y: 0 },
 	readPitchDimensions: () => {
-		let elem = document.getElementById( 'pitch' )
-		let bounds = elem.getBoundingClientRect()
+		let pitch = document.getElementById( 'pitch' )
+		let bounds = pitch.getBoundingClientRect()
 		input.pitch.x = bounds.x
 		input.pitch.y = bounds.y
 	},
@@ -31,7 +32,7 @@ const input = {
 	mouse: { x:0, y: 0 },
 	mouseMoved: ( event ) => {
 		input.mouse.x = event.pageX
-		input.mouse.y = event.pageY
+		input.mouse.y = event.pageY + input.viewport.scrollTop
 	},
 
 	/**

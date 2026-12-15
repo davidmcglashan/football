@@ -17,9 +17,6 @@
 
 - ball animation
 
-- offset clicks so that
-  - no scrollbar - it moves with the player or ball
-
 - graphics
   - pitch markings - big SVG?
   - corner flags
