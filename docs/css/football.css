@@ -120,7 +120,54 @@ body {
 		height: 300px;
 	}
 }
+#bottomlflag {
+	position: absolute;
+	background-image: url('../assets/flag@2x.png');
+	left: -2px;
+	bottom: -2px;
+	width: 22px;
+	height: 32px;
+	z-index: 1738;
+}
 
+#bottomlflagcircle {
+	position: absolute;
+	left: 0px;
+	bottom: 0px;
+	overflow: hidden;
+	
+	& > div {
+		margin: 0 0 -16px -16px;
+		border-radius: 12px;
+		border: 2px solid rgba(255,255,255,0.75);
+		width: 24px;
+		height: 24px;
+	}
+}
+#bottomrflag {
+	position: absolute;
+	background-image: url('../assets/flag@2x.png');
+	right: -22px;
+	bottom: -2px;
+	width: 22px;
+	height: 32px;
+	z-index: 1738;
+}
+
+#bottomrflagcircle {
+	position: absolute;
+	right: 0px;
+	bottom: 0px;
+	overflow: hidden;
+	
+	& > div {
+		margin: 0 -16px -16px 0;
+		border-radius: 12px;
+		border: 2px solid rgba(255,255,255,0.75);
+		width: 24px;
+		height: 24px;
+	}
+}
 #topgoalframe {
 	position: absolute;
 	background-image: url('../assets/goal_frame@2x.png');
@@ -128,6 +175,54 @@ body {
 	top: -80px;
 	width: 256px;
 	height: 80px;
+}
+
+#toplflag {
+	position: absolute;
+	background-image: url('../assets/flag@2x.png');
+	left: -2px;
+	top: -32px;
+	width: 22px;
+	height: 32px;
+	z-index: 65;
+}
+#toplflagcircle {
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	overflow: hidden;
+	
+	& > div {
+		margin: -16px 0 0 -16px;
+		border-radius: 12px;
+		border: 2px solid rgba(255,255,255,0.75);
+		width: 24px;
+		height: 24px;
+	}
+}
+
+#toprflag {
+	position: absolute;
+	background-image: url('../assets/flag@2x.png');
+	right: -22px;
+	top: -32px;
+	width: 22px;
+	height: 32px;
+	z-index: 65;
+}
+#toprflagcircle {
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	overflow: hidden;
+	
+	& > div {
+		margin: -16px -16px 0 0;
+		border-radius: 12px;
+		border: 2px solid rgba(255,255,255,0.75);
+		width: 24px;
+		height: 24px;
+	}
 }
 
 #player {

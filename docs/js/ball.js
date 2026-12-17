@@ -283,7 +283,7 @@ const ball = {
 		ball.deltaY = 0
 
 		let elem = document.getElementById( 'data' )
-		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
+		elem.innerHTML = Math.floor( ball.y )
 	},
 
 	increaseHeight: () => {
