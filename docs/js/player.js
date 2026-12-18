@@ -67,6 +67,7 @@ const player = {
 		// moves by per frame.
 		pl.deltaX = distX / pl.timer
 		pl.deltaY = distY / pl.timer
+		pl.face = geometry.getFace( pl.deltaX, pl.deltaY )
 	},
 
 	update: ( delta ) => {

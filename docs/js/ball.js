@@ -30,9 +30,9 @@ const ball = {
 		if ( input.durations['d'] ) {
 			ball.shoot()
 			input.durations['d'] = 0
-		} else if ( input.durations['f'] ) {
-		 	ball.pass()
-		 	input.durations['f'] = 0
+		// } else if ( input.durations['f'] ) {
+		//  	ball.pass()
+		//  	input.durations['f'] = 0
 		} else if ( input.latches['m'] ) {
 			ball.moveToPoint()
 		} else if ( input.latches['h'] ) {
@@ -293,44 +293,72 @@ const ball = {
 		let elem = document.getElementById( 'data' )
 		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
 	},
-
-	/**
-	 * Shoots the ball
-	 */
-	shoot: () => {
-		// Taps are 100 or less. Full strength at 300ms
-		let duration = Math.max( 150, Math.min( 300, input.durations['d'] ) )
-		let power = 0 - Math.max( 0.4, duration / 325 )
-		let elem = document.getElementById( 'data' )
-		elem.innerHTML = duration + ' -> ' + power
-
-		let x = ball.geometry.CENTRE_OF_GOAL + ball.offsetX
-		let y = ball.geometry.TOP_GOAL_LINE
-		
-		ball.kick( -0.8, power*1.1, x, y )
-	},
 	
 	/**
 	 * Passes the ball forward along the ground.
-	*/
 	pass: () => {
 		let x = input.mouse.x - input.pitch.x - ball.offsetX
 		let y = input.mouse.y - input.pitch.y - ball.offsetY
 		ball.kick( -0.3, 0, x, y )
 	},
+	*/
 
 	/**
-	 * Generic kick function. Takes the speed and rise speed of the ball.
+	 * Shoots the ball
 	 */
-	kick: ( speed, rise, x, y ) => {
+	shoot: () => {
 		if ( ball.playerId === null ) {
 			return
 		}
 		
-		// calculate distance to new point
+		let pl = player.all[ 0 ]
+
+		// Taps are scaled up to 150ms duration. Full strength at 300ms
+		let duration = Math.max( 150, Math.min( 300, input.durations['d'] ) )
+		let height = 0 - Math.max( 0.4, duration / 300 )
+		
+		// Shots are aimed at the middle of the goal.
+		let x = ball.geometry.CENTRE_OF_GOAL + ball.offsetX
+		let y = ball.geometry.TOP_GOAL_LINE
+		
+		// Set the power to maximum.
+		let power = -0.8
+		
+		// Now scale it down depending on where the player is facing: towards the goal is
+		// the strongest shot. First we calculate distance to new point.
 		let distX = ball.x - x
 		let distY = ball.y - y
 
+		// scale x & y distances to get deltas
+		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
+		let dx = distX / dist
+		let dy = distY / dist
+
+		// Compare where the ball is facing (shooting direction) with where the player is facing
+		let shootingDirection = geometry.getFace( -dx, -dy )
+		let diff = geometry.getFaceDifference( shootingDirection, pl.face )
+
+		// Scale the power and height down accordingly
+		if ( diff > 4 ) {
+			power *= 0.25
+			height = 0
+		} else if ( diff > 3 ) {
+			power *= 0.5
+			height *= 0.5
+		} else if ( diff > 2 ) {
+			power *= 0.75
+			height *= 0.75
+		} else if ( diff > 1 ) {
+			power *= 0.9
+			height *= 0.9
+		}
+
+		// Calculate deltas for the ball
+		ball.deltaX = power * dx
+		ball.deltaY = power * dy
+		ball.deltaZ = height
+		ball.z = 0.01
+		
 		// Work out where on the top goal line this ball will go out and
 		// mark this as the destination for the goalkeeper to consider.
 		let ratio = distX / distY
@@ -338,20 +366,13 @@ const ball = {
 		ball.destinationX = ball.x - newX
 		ball.destinationY = ball.geometry.TOP_GOAL_LINE
 		
+		// move the marker to this location
 		let elem = document.getElementById( 'marker' )
 		elem.style.left = `${ball.destinationX + ball.offsetX}px`
 		elem.style.top = `${ball.destinationY + ball.offsetY}px`
 		
-		// scale x & y distances to get deltas
-		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
-		ball.deltaX = speed * ( distX / dist )
-		ball.deltaY = speed * ( distY / dist )
-		ball.deltaZ = rise
-		ball.z = 0.01
-		ball.playerId = null
-
 		// Stop the player
-		let pl = player.all[0]
+		ball.playerId = null
 		pl.deltaX = 0
 		pl.deltaY = 0
 		pl.timer = 0

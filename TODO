@@ -1,16 +1,9 @@
 - what is happening when the ball does its bobble-bounce thing? 
 
 - shooting 
-  - always shoots at goal
-    - might need mechanim to put it either side of the goalie, or shoot at the posts
-    - can be aftertouched by moving the pointer during the release, not to bend but to aim 
-	  - compare mousex at key press to mousex with release
-  - if player is facing away from goal then the shot is a dribbley pass
-    - work out vector to goal
-	- work out player vector
-	- closer alignment means more speed on shot
-  - always the same power
-  - longer press puts more height on the ball
+  - might need mechanim to put it either side of the goalie, or shoot at the posts
+  - can be aftertouched by moving the pointer during the release, not to bend but to aim 
+    - compare mousex at key press to mousex with release
   
 - when dribbling, every rapid change of direction increments a counter 
   - get it high enough you lose control of the ball
