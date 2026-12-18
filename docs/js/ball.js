@@ -31,8 +31,8 @@ const ball = {
 			ball.shoot()
 			input.durations['d'] = 0
 		} else if ( input.durations['f'] ) {
-			ball.pass()
-			input.durations['f'] = 0
+		 	ball.pass()
+		 	input.durations['f'] = 0
 		} else if ( input.latches['m'] ) {
 			ball.moveToPoint()
 		} else if ( input.latches['h'] ) {
@@ -157,6 +157,7 @@ const ball = {
 		BACK_OF_THE_TOP_NET: 40,
 		OUTSIDE_LEFT_POST: 508.5,
 		INSIDE_LEFT_POST: 520.5,
+		CENTRE_OF_GOAL: 604,
 		INSIDE_RIGHT_POST: 684.5,
 		OUTSIDE_RIGHT_POST: 696.5,
 		INSIDE_CROSSBAR: 56,
@@ -283,7 +284,7 @@ const ball = {
 		ball.deltaY = 0
 
 		let elem = document.getElementById( 'data' )
-		elem.innerHTML = Math.floor( ball.y )
+		elem.innerHTML = Math.floor( ball.x ) + ' - ' + Math.floor( ball.y )
 	},
 
 	increaseHeight: () => {
@@ -302,27 +303,33 @@ const ball = {
 		let power = 0 - Math.max( 0.4, duration / 325 )
 		let elem = document.getElementById( 'data' )
 		elem.innerHTML = duration + ' -> ' + power
-		ball.kick( power, power*1.1 )
-	},
 
+		let x = ball.geometry.CENTRE_OF_GOAL + ball.offsetX
+		let y = ball.geometry.TOP_GOAL_LINE
+		
+		ball.kick( -0.8, power*1.1, x, y )
+	},
+	
 	/**
 	 * Passes the ball forward along the ground.
-	 */
+	*/
 	pass: () => {
-		ball.kick( -0.3, 0 )
+		let x = input.mouse.x - input.pitch.x - ball.offsetX
+		let y = input.mouse.y - input.pitch.y - ball.offsetY
+		ball.kick( -0.3, 0, x, y )
 	},
 
 	/**
 	 * Generic kick function. Takes the speed and rise speed of the ball.
 	 */
-	kick: ( speed, rise ) => {
+	kick: ( speed, rise, x, y ) => {
 		if ( ball.playerId === null ) {
 			return
 		}
 		
 		// calculate distance to new point
-		let distX = ball.x - input.mouse.x + input.pitch.x + ball.offsetX
-		let distY = ball.y - input.mouse.y + input.pitch.y + ball.offsetY
+		let distX = ball.x - x
+		let distY = ball.y - y
 
 		// Work out where on the top goal line this ball will go out and
 		// mark this as the destination for the goalkeeper to consider.
