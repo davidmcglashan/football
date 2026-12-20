@@ -52,13 +52,9 @@ const player = {
 
 	update: ( delta ) => {
 		if ( input.latches['a'] ) {
-			player.moveToMousePointer()
-		} else if ( input.latches['z'] ) {
-			player.moveToGoal()
-		} else if ( input.latches['q'] ) {
-			player.moveToBall()
+			player.activePlayer = null
 		}
-
+		
 		// If there's no active player then find one.
 		if ( player.activePlayer === null ) {
 			let plyer = geometry.nearestHomePlayer( ball.x, ball.y )
@@ -66,7 +62,15 @@ const player = {
 				player.activePlayer = plyer.id
 			}
 		}
-
+		
+		if ( input.latches['a'] ) {
+			player.moveToMousePointer()
+		} else if ( input.latches['z'] ) {
+			player.moveToGoal()
+		} else if ( input.latches['q'] ) {
+			player.moveToBall()
+		} 
+		
 		for ( let person of teams.all ) {
 			// Don't process the goalkeepers
 			if ( person.isGoalkeeper ) {
