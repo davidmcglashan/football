@@ -256,20 +256,6 @@ body {
 	}
 }
 
-#player1 {
-	position: absolute;
-	background-image: url('../assets/person_1@2x.png');
-	width: 36px;
-	height: 44px;
-}
-
-#goalkeeper1 {
-	position: absolute;
-	background-image: url('../assets/goalkeeper@2x.png');
-	width: 36px;
-	height: 44px;
-}
-
 #ball {
 	position: absolute;
 	background-image: url('../assets/ball@2x.png');

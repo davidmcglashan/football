@@ -42,9 +42,23 @@ const teams = {
 			}
 		)	
 
+		// Cache an array of quick access to all players.
 		let arr = []
 		arr.push.apply( arr, teams.home )
 		arr.push.apply( arr, teams.away )
 		teams.all = arr
+
+		// Put <div>s on the pitch
+		let pitch = document.getElementById( 'pitch' )
+		let counter = 1
+		for ( let plyr of teams.all ) {
+			let elem = document.createElement( 'div' )
+			elem.style.position = 'absolute'
+			elem.style.width = '36px'
+			elem.style.height = '44px'
+			elem.style.backgroundImage = `url('assets/${plyr.isGoalkeeper ? 'goalkeeper' : 'person_1'}@2x.png')`
+			elem.setAttribute( 'id', plyr.id )
+			pitch.appendChild( elem )
+		}
 	},
 };
