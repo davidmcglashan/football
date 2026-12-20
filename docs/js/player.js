@@ -23,8 +23,8 @@ const player = {
 	},
 
 	moveToPoint: ( x, y ) => { 
-		let pl = teams.home[0]
-
+		let pl = teams.byId[player.activePlayer]
+	
 		// calculate distance to new point
 		let distX = x - pl.x 
 		let distY = y - pl.y
@@ -57,6 +57,14 @@ const player = {
 			player.moveToGoal()
 		} else if ( input.latches['q'] ) {
 			player.moveToBall()
+		}
+
+		// If there's no active player then find one.
+		if ( player.activePlayer === null ) {
+			let plyer = geometry.nearestHomePlayer( ball.x, ball.y )
+			if ( plyer ) {
+				player.activePlayer = plyer.id
+			}
 		}
 
 		for ( let person of teams.all ) {

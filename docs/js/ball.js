@@ -82,7 +82,8 @@ const ball = {
 							// The ball 'belongs' to this player now
 							else {
 								ball.playerId = pl.id
-								
+								player.activePlayer = pl.id
+
 								// Stop any vertical movement
 								ball.deltaZ = 0
 								ball.z = 0
@@ -261,7 +262,7 @@ const ball = {
 	 * The ball is in a player's possession and so moves with them.
 	 */
 	moveWithPlayer: () => {
-		let pl = teams.home[0]
+		let pl = teams.byId[player.activePlayer]
 
 		// Update the model values to their new positions. 100 is the dribble distance
 		// in front of the player.
@@ -315,7 +316,7 @@ const ball = {
 			return
 		}
 		
-		let pl = teams.home[ 0 ]
+		let pl = teams.byId[player.activePlayer]
 
 		// Taps are scaled up to 150ms duration. Full strength at 300ms
 		let duration = Math.max( 150, Math.min( 300, input.durations['d'] ) )
@@ -391,7 +392,7 @@ const ball = {
 		}
 		
 		// scale x & y distances to get deltas
-		let pl = teams.home[0]
+		let pl = teams.byId[player.activePlayer]
 
 		//ball.x = pl.x - (pl.deltaX*100)
 		//ball.y = pl.y - (pl.deltaY*100)

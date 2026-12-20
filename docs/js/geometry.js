@@ -67,5 +67,30 @@ const geometry = {
 			diff = 16 + Math.min( f1, f2 ) - Math.max( f1, f2 )
 		}
 		return diff
+	},
+
+	nearestHomePlayer: ( x, y ) => {
+		let distance = 100000000
+		let nearest = null
+
+		for ( let plyer of teams.home ) {
+			// Not goalkeepers.
+			if ( plyer.isGoalkeeper ) {
+				continue
+			}
+
+			// Calculate the distance (squared) to x,y
+			let dx = plyer.x - x
+			let dy = plyer.y - y
+			let d = dx*dx + dy*dy
+
+			// Is this closer than the previous?
+			if ( d < distance ) {
+				distance = d
+				nearest = plyer
+			}
+		}
+
+		return nearest
 	}
 };

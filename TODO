@@ -15,9 +15,11 @@
     - high dive, low dive, medium dive
 
 - player stuff
-  - each player is a cylinder and player's can't enter each other
-  - inactive player falls back to position
   - switching the active player
+    - none? find the nearest player?
+	- kicking the ball? find a nearby player. discount the kicking player for a time.
+  - inactive player falls back to position
+  - each player is a cylinder and player's can't enter each other
   - sprint clock which runs down
   - when dribbling, every rapid change of direction increments a counter 
     - get it high enough you lose control of the ball

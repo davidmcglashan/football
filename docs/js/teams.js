@@ -1,6 +1,7 @@
 const teams = {
 	home: [],
 	away: [],
+	byId: [],
 
 	/**
 	 * Set up the home and away teams.
@@ -77,6 +78,10 @@ const teams = {
 		arr.push.apply( arr, teams.home )
 		arr.push.apply( arr, teams.away )
 		teams.all = arr
+
+		for ( let plyr of teams.all ) {
+			teams.byId[plyr.id] = plyr
+		}
 
 		// Put <div>s on the pitch
 		let pitch = document.getElementById( 'pitch' )
