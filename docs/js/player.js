@@ -1,5 +1,5 @@
 const player = {
-	activePlayer: 'player1',
+	activePlayer: null,
 
 	/**
 	 * Move the current player to the mouse pointer location

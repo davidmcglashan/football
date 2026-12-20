@@ -28,11 +28,11 @@ const ball = {
 	update: ( delta ) => {
 		// If the kick latch is down we shoot the ball.
 		if ( input.durations['d'] ) {
-			ball.shoot()
+			ball.kick( true )
 			input.durations['d'] = 0
-		// } else if ( input.durations['f'] ) {
-		//  	ball.pass()
-		//  	input.durations['f'] = 0
+		} else if ( input.durations['f'] ) {
+		  	ball.kick( false )
+		  	input.durations['f'] = 0
 		} else if ( input.latches['m'] ) {
 			ball.moveToPoint()
 		} else if ( input.latches['h'] ) {
@@ -310,7 +310,7 @@ const ball = {
 	/**
 	 * Shoots the ball
 	 */
-	shoot: () => {
+	kick: ( isShot = true ) => {
 		if ( ball.playerId === null ) {
 			return
 		}
@@ -322,11 +322,11 @@ const ball = {
 		let height = 0 - Math.max( 0.4, duration / 300 )
 		
 		// Shots are aimed at the middle of the goal.
-		let x = ball.geometry.CENTRE_OF_GOAL + ball.offsetX
-		let y = ball.geometry.TOP_GOAL_LINE
+		let x = isShot ? ball.geometry.CENTRE_OF_GOAL + ball.offsetX : input.mouse.x - input.pitch.x
+		let y = isShot ? ball.geometry.TOP_GOAL_LINE : input.mouse.y - input.pitch.y
 		
 		// Set the power to maximum.
-		let power = -0.8
+		let power = isShot ? -0.8 : -0.5
 		
 		// Now scale it down depending on where the player is facing: towards the goal is
 		// the strongest shot. First we calculate distance to new point.
@@ -360,7 +360,7 @@ const ball = {
 		// Calculate deltas for the ball
 		ball.deltaX = power * dx
 		ball.deltaY = power * dy
-		ball.deltaZ = height
+		ball.deltaZ = isShot ? height : 0
 		ball.z = 0.01
 		
 		// Work out where on the top goal line this ball will go out and

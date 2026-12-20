@@ -55,6 +55,20 @@ const teams = {
 				offsetY: -42,
 				isGoalkeeper: false,
 				squadNo: 23
+			},{
+				id: 'player3',
+				x: 1105,
+				y: 300,
+				deltaX: 0,
+				deltaY: 0,
+				dribbleSpeed: 0.10,
+				runningSpeed: 0.15,
+				sprintSpeed: 0.20,
+				timer: 1,
+				offsetX: -11,
+				offsetY: -42,
+				isGoalkeeper: false,
+				squadNo: 14
 			}
 		)	
 
