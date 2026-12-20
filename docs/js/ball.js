@@ -63,7 +63,7 @@ const ball = {
 			} else {
 				// Ball must be low enough to collide with a player
 				if ( ball.z < 37 ) {
-					for ( let pl of player.all ) {
+					for ( let pl of teams.all ) {
 						let dx = ball.x - pl.x
 						let dy = ball.y - pl.y
 						let d = dx*dx + dy*dy
@@ -96,8 +96,10 @@ const ball = {
 			
 		// Check collisions with the goalkeepers
 		if ( ball.z < 37 ) {
-			let dx = ball.x - goalkeeper.x
-			let dy = ball.y - goalkeeper.y
+			let gk = goalkeeper.away
+
+			let dx = ball.x - gk.x
+			let dy = ball.y - gk.y
 			let d = dx*dx + dy*dy
 
 			// The ball is close enough to interact with this player.
@@ -259,13 +261,15 @@ const ball = {
 	 * The ball is in a player's possession and so moves with them.
 	 */
 	moveWithPlayer: () => {
-		let pl = player.get( ball.playerId )
+		let pl = teams.home[0]
 
 		// Update the model values to their new positions. 100 is the dribble distance
 		// in front of the player.
 		ball.x = pl.x + (pl.deltaX*100)
 		ball.y = pl.y + (pl.deltaY*100)
 
+		// If the player is sprinting then they don't hold posession but tap the ball
+		// ahead of them.
 		if ( input.latches['s'] ) {
 			ball.tap()
 		}
@@ -311,7 +315,7 @@ const ball = {
 			return
 		}
 		
-		let pl = player.all[ 0 ]
+		let pl = teams.home[ 0 ]
 
 		// Taps are scaled up to 150ms duration. Full strength at 300ms
 		let duration = Math.max( 150, Math.min( 300, input.durations['d'] ) )
@@ -387,7 +391,7 @@ const ball = {
 		}
 		
 		// scale x & y distances to get deltas
-		let pl = player.get( ball.playerId )
+		let pl = teams.home[0]
 
 		//ball.x = pl.x - (pl.deltaX*100)
 		//ball.y = pl.y - (pl.deltaY*100)

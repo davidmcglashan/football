@@ -1,26 +1,4 @@
 const player = {
-	all: [],
-
-	init: () => {
-		player.all.push(
-			{
-				id: 'player',
-				moving: 0,
-				animationCounter: 0,
-				x: 605,
-				y: 500,
-				deltaX: 0,
-				deltaY: 0,
-				dribbleSpeed: 0.11,
-				runningSpeed: 0.15,
-				sprintSpeed: 0.22,
-				timer: 1,
-				offsetX: -11,
-				offsetY: -42
-			},
-		)
-	},
-
 	/**
 	 * Move the current player to the mouse pointer location
 	 */
@@ -43,7 +21,7 @@ const player = {
 	},
 
 	moveToPoint: ( x, y ) => { 
-		let pl = player.all[0]
+		let pl = teams.home[0]
 
 		// calculate distance to new point
 		let distX = x - pl.x 
@@ -79,7 +57,12 @@ const player = {
 			player.moveToBall()
 		}
 
-		for ( let person of player.all ) {
+		for ( let person of teams.all ) {
+			// Don't process the goalkeepers
+			if ( person.isGoalkeeper ) {
+				continue
+			}
+
 			if ( person.timer > 0 ) {
 				// Update the model values to their new positions
 				person.x = person.x + person.deltaX*delta
@@ -125,8 +108,4 @@ const player = {
 			}
 		}
 	},
-
-	get: ( id ) => {
-		return player.all[0]
-	}
 };

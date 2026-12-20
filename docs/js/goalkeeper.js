@@ -1,16 +1,4 @@
 const goalkeeper = {
-	id: 'goalkeeper',
-	x: 602.5,
-	y: 108,
-	trackSpeed: 0.05,
-	runningSpeed: 0.15,
-	timer: 1,
-	offsetX: -11,
-	offsetY: -42,
-	deltaX: 0,
-	deltaY: 0,
-	diving: 0,
-
 	geometry: {
 		TOP_GOAL_LINE: 70,
 		INSIDE_LEFT_POST: 520.5,
@@ -20,22 +8,28 @@ const goalkeeper = {
 		RESET_Y: 108
 	},
 
+	init: () => {
+		goalkeeper.away = teams.away[0]
+	},
+
 	/**
 	 * Update the goalkeeper.
 	 */
 	update: ( delta ) => {
+		let gk = goalkeeper.away
+
 		if ( input.latches['o'] ) {
 			input.latches['o'] = false
-			goalkeeper.diving = 1
+			gk.diving = 1
 			goalkeeper.loadAnimation( goalkeeper.leftDiveAnimation )
 		}
 		if ( input.latches['p'] ) {
 			input.latches['p'] = false
-			goalkeeper.diving = 2
+			gk.diving = 2
 			goalkeeper.loadAnimation( goalkeeper.rightDiveAnimation )
 		}
 
-		if ( goalkeeper.diving === 0 ) {
+		if ( gk.diving === 0 ) {
 			goalkeeper.trackBall( delta )
 		} else {
 			goalkeeper.animate( delta )
@@ -99,12 +93,16 @@ const goalkeeper = {
 	],
 
 	loadAnimation: ( anim ) => {
+		let gk = goalkeeper.away
+
 		goalkeeper.animation = anim
 		goalkeeper.animationPhase = 0
 		goalkeeper.setAnimation()
 	},
 
 	setAnimation: () => {
+		let gk = goalkeeper.away
+
 		let anim = goalkeeper.animation[goalkeeper.animationPhase]
 		if ( !anim ) { 
 			return
@@ -120,6 +118,8 @@ const goalkeeper = {
 	 * Track the ball as it moves and adjust the goalkeeper accordingly.
 	 */
 	trackBall: ( delta ) => {
+		let gk = goalkeeper.away
+
 		// bx & by stand in for the ball's position. If the ball has a destination then we 
 		// use those values instead
 		let bx = ball.x
@@ -132,10 +132,10 @@ const goalkeeper = {
 		// This is a very convenient shorthand for the geometry object used a lot in this func.
 		let geo = goalkeeper.geometry
 
-		let nx = goalkeeper.x
-		let speed = goalkeeper.trackSpeed
-		let dx = bx - goalkeeper.x
-		let dy = by - goalkeeper.y
+		let nx = gk.x
+		let speed = gk.trackSpeed
+		let dx = bx - gk.x
+		let dy = by - gk.y
 		let dsq = dx*dx + dy*dy
 		
 		// First the y-position. This is done by simply trying to scale the ball's y pos
@@ -159,7 +159,7 @@ const goalkeeper = {
 		// Is the ball close enough to do something rash?
 		if ( bx > geo.INSIDE_LEFT_POST - 30 && bx < geo.INSIDE_RIGHT_POST + 30 && ball.y > geo.TOP_GOAL_LINE && by < geo.TOP_CONCERN && ball.playerId === null ) {
 			nx = bx
-			speed = goalkeeper.runningSpeed
+			speed = gk.runningSpeed
 		} 
 
 		// Instead just idly track the ball left and right.
@@ -181,19 +181,19 @@ const goalkeeper = {
 		goalkeeper.moveToPoint( nx, ny, speed )
 
 		// Animate the goalie sprite if it is currently moving.
-		let div = document.getElementById( goalkeeper.id )
+		let div = document.getElementById( gk.id )
 		div.style.width = '36px'
-		div.style.zIndex = Math.floor(goalkeeper.y)
+		div.style.zIndex = Math.floor(gk.y)
 
-		if ( goalkeeper.timer > 0 ) {
+		if ( gk.timer > 0 ) {
 			// Update the model values to their new positions
-			goalkeeper.x = goalkeeper.x + goalkeeper.deltaX*delta
-			goalkeeper.y = goalkeeper.y + goalkeeper.deltaY*delta
-			goalkeeper.timer -= delta
+			gk.x = gk.x + gk.deltaX*delta
+			gk.y = gk.y + gk.deltaY*delta
+			gk.timer -= delta
 				
 			// Move the sprite's position.
-			div.style.left = `${goalkeeper.x + goalkeeper.offsetX}px`
-			div.style.top = `${goalkeeper.y + goalkeeper.offsetY}px`
+			div.style.left = `${gk.x + gk.offsetX}px`
+			div.style.top = `${gk.y + gk.offsetY}px`
 
 			// Change the animation frame
 			let mod = drawloop.animationCounter % 2
@@ -208,28 +208,30 @@ const goalkeeper = {
 	},
 
 	animate: ( delta ) => {
+		let gk = gk.away
+
 		// Animate the goalie sprite if it is currently moving.
-		let div = document.getElementById( goalkeeper.id )
-		if ( goalkeeper.timer > 0 ) {
-			goalkeeper.timer -= delta
-			if ( goalkeeper.timer <= 0 ) {
-				goalkeeper.animationPhase += 1
-				goalkeeper.setAnimation()
+		let div = document.getElementById( gk.id )
+		if ( gk.timer > 0 ) {
+			gk.timer -= delta
+			if ( gk.timer <= 0 ) {
+				gk.animationPhase += 1
+				gk.setAnimation()
 			}
-			let anim = goalkeeper.animation[ goalkeeper.animationPhase ]
+			let anim = goalkeeper.animation[ gk.animationPhase ]
 			if ( !anim ) {
-				goalkeeper.diving = 0
+				gk.diving = 0
 				return
 			}
 
 			// Update the model values to their new positions
-			goalkeeper.x = goalkeeper.x + goalkeeper.deltaX*delta
-			goalkeeper.y = goalkeeper.y + goalkeeper.deltaY*delta
+			gk.x = gk.x + gk.deltaX*delta
+			gk.y = gk.y + gk.deltaY*delta
 			
 			// Move the sprite's position.
-			div.style.left = `${goalkeeper.x + goalkeeper.offsetX}px`
-			div.style.top = `${goalkeeper.y + goalkeeper.offsetY}px`
-			div.style.zIndex = Math.floor(goalkeeper.y)
+			div.style.left = `${gk.x + gk.offsetX}px`
+			div.style.top = `${gk.y + gk.offsetY}px`
+			div.style.zIndex = Math.floor(gk.y)
 
 			// The sprite's frame comes from its animation
 			div.style['background-position-x'] = `${anim.spriteOffset}px`
@@ -237,14 +239,12 @@ const goalkeeper = {
 		}
 	},
 
-	init: () => {
-
-	},
-
 	moveToPoint: ( x, y, speed ) => { 
+		let gk = goalkeeper.away
+
 		// calculate distance to new point
-		let distX = x - goalkeeper.x
-		let distY = y - goalkeeper.y
+		let distX = x - gk.x
+		let distY = y - gk.y
 		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
 		if ( dist < 10 ) {
 			return
@@ -252,9 +252,9 @@ const goalkeeper = {
 
 		// scale the timer by the x & y distances to get deltas for each x & y. This is how much the player
 		// moves by per frame.
-		goalkeeper.timer = dist / speed
-		goalkeeper.deltaX = distX / goalkeeper.timer
-		goalkeeper.deltaY = distY / goalkeeper.timer
+		gk.timer = dist / speed
+		gk.deltaX = distX / gk.timer
+		gk.deltaY = distY / gk.timer
 	},
 
 };
