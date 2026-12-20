@@ -269,6 +269,13 @@ body {
 	height: 6px;
 }
 
+#activePlayer {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	color: white;
+}
+
 #marker {
 	position: absolute;
 	width: 16px;

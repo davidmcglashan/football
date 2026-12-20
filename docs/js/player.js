@@ -1,4 +1,6 @@
 const player = {
+	activePlayer: 'player1',
+
 	/**
 	 * Move the current player to the mouse pointer location
 	 */
@@ -105,6 +107,14 @@ const player = {
 						}
 					}
 				}
+			}
+
+			if ( person.id === player.activePlayer ) {
+				let elem = document.getElementById( 'activePlayer' )
+				elem.style.left = `${person.x + person.offsetX + 6}px`
+				elem.style.top = `${person.y + person.offsetY - 20}px`
+				elem.style.zIndex = Math.floor( person.y )
+				elem.innerHTML = person.squadNo
 			}
 		}
 	},

@@ -21,6 +21,7 @@ const teams = {
 				deltaY: 0,
 				diving: 0,
 				isGoalkeeper: true,
+				squadNo: 1
 			}
 		)
 
@@ -39,6 +40,21 @@ const teams = {
 				offsetX: -11,
 				offsetY: -42,
 				isGoalkeeper: false,
+				squadNo: 9
+			},{
+				id: 'player2',
+				x: 305,
+				y: 700,
+				deltaX: 0,
+				deltaY: 0,
+				dribbleSpeed: 0.12,
+				runningSpeed: 0.16,
+				sprintSpeed: 0.24,
+				timer: 1,
+				offsetX: -11,
+				offsetY: -42,
+				isGoalkeeper: false,
+				squadNo: 23
 			}
 		)	
 

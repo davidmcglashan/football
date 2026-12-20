@@ -1,17 +1,13 @@
 - what is happening when the ball does its bobble-bounce thing? 
 
 - factorisation
-
+  
 - shooting 
   - might need mechanim to put it either side of the goalie, or shoot at the posts
   - can be aftertouched by moving the pointer during the release, not to bend but to aim 
     - compare mousex at key press to mousex with release
+  - putting the ball against or over the crossbar
   
-- when dribbling, every rapid change of direction increments a counter 
-  - get it high enough you lose control of the ball
-
-- sprint clock which runs down
-
 - goalkeeper
   - catches and kicks
   - approaches when the ball gets near
@@ -20,10 +16,11 @@
 
 - player stuff
   - each player is a cylinder and player's can't enter each other
-
-- putting the ball against or over the crossbar
-
-- ball animation
+  - inactive player falls back to position
+  - switching the active player
+  - sprint clock which runs down
+  - when dribbling, every rapid change of direction increments a counter 
+    - get it high enough you lose control of the ball
 
 - graphics
   - mud & wear
