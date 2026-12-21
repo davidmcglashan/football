@@ -30,6 +30,8 @@ const teams = {
 		teams.home.push(
 			{
 				id: 'player1',
+				originX: 605,
+				originY: 500,
 				x: 605,
 				y: 500,
 				deltaX: 0,
@@ -44,6 +46,8 @@ const teams = {
 				squadNo: 9
 			},{
 				id: 'player2',
+				originX: 305,
+				originY: 700,
 				x: 305,
 				y: 700,
 				deltaX: 0,
@@ -60,6 +64,8 @@ const teams = {
 				id: 'player3',
 				x: 1105,
 				y: 300,
+				originX: 1105,
+				originY: 300,
 				deltaX: 0,
 				deltaY: 0,
 				dribbleSpeed: 0.10,

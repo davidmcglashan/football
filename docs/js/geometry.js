@@ -73,21 +73,21 @@ const geometry = {
 		let distance = 100000000
 		let nearest = null
 
-		for ( let plyer of teams.home ) {
+		for ( let plyr of teams.home ) {
 			// Not goalkeepers.
-			if ( plyer.isGoalkeeper ) {
+			if ( plyr.isGoalkeeper || plyr.ignoreTimer > 0 ) {
 				continue
 			}
 
 			// Calculate the distance (squared) to x,y
-			let dx = plyer.x - x
-			let dy = plyer.y - y
+			let dx = plyr.x - x
+			let dy = plyr.y - y
 			let d = dx*dx + dy*dy
 
 			// Is this closer than the previous?
 			if ( d < distance ) {
 				distance = d
-				nearest = plyer
+				nearest = plyr
 			}
 		}
 
