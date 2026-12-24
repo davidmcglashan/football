@@ -90,7 +90,7 @@ const player = {
 			}
 
 			// If the player has no timer then move them to an origin point
-			if ( plyr.timer < 1 ) {
+			if ( plyr.timer < 1 && plyr.id !== player.activePlayer ) {
 				player.moveToOrigin( plyr )
 			}
 

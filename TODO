@@ -15,6 +15,7 @@
     - high dive, low dive, medium dive
 
 - player stuff
+  - head to the ball then head to the pointer when you've got it with 'W'
   - switching the active player
   - each player is a cylinder and player's can't enter each other
   - sprint clock which runs down
