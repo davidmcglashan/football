@@ -59,7 +59,7 @@ const player = {
 	},
 
 	update: ( delta ) => {
-		if ( input.latches['a'] || input.latches['q'] ) {
+		if ( input.latches['a'] ) {
 			player.activePlayer = null
 		}
 		
@@ -72,11 +72,13 @@ const player = {
 		}
 		
 		if ( input.latches['a'] ) {
-			player.moveToMousePointer( teams.byId[player.activePlayer] )
+			if ( ball.playerId !== player.activePlayer && input.wasDouble( 'a' ) ) {
+				player.moveToBall( teams.byId[player.activePlayer] )
+			} else {
+				player.moveToMousePointer( teams.byId[player.activePlayer] )
+			}
 		} else if ( input.latches['z'] ) {
 			player.moveToGoal( teams.byId[player.activePlayer] )
-		} else if ( input.latches['q'] ) {
-			player.moveToBall( teams.byId[player.activePlayer] )
 		} 
 		
 		for ( let plyr of teams.all ) {

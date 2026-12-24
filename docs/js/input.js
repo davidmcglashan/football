@@ -1,6 +1,7 @@
 const input = {
 	latches: {},
 	durations: {},
+	previous: {},
 
 	/**
 	 * Initialise the input system. This mostly registers key event listeners.
@@ -44,10 +45,25 @@ const input = {
 		let key = event.key.toLowerCase()
 		let latch = input.latches[key]
 
-		// Nothing to do if we already have a latch.
+		// Don't do anything if we already have a latch - we don't care about
+		// continued keypresses. 
 		if ( !latch ) {
 			input.latches[key] = Date.now()
 		}
+	},
+
+	/**
+	 * Was the current latch a double press (two quick presses)?
+	 */
+	wasDouble: ( key ) => {
+		let now = input.latches[key]
+		let previous = input.previous[key]
+
+		if ( now && previous && ( now - previous < 500 ) ) {
+			return true
+		}
+
+		return false
 	},
 
 	/**
@@ -58,6 +74,7 @@ const input = {
 		// Calculate the length of the keypress.
 		let key = event.key.toLowerCase()
 		input.durations[key] = Date.now() - input.latches[key]
+		input.previous[key] = input.latches[key]
 
 		// Reset the latch so that subsequent keypresses will register.
 		input.latches[key] = 0
