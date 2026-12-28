@@ -97,7 +97,7 @@ const teams = {
 			elem.style.position = 'absolute'
 			elem.style.width = '36px'
 			elem.style.height = '44px'
-			elem.style.backgroundImage = `url('assets/${plyr.isGoalkeeper ? 'goalkeeper' : 'person_1'}@2x.png')`
+			elem.style.backgroundImage = `url('assets/${plyr.isGoalkeeper ? 'goalkeeper' : 'team_blue_white'}@2x.png')`
 			elem.setAttribute( 'id', plyr.id )
 			pitch.appendChild( elem )
 		}
