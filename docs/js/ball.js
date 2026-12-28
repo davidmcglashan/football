@@ -1,7 +1,7 @@
 const ball = {
 	animationCounter: 0,
 	x: 605,
-	y: 300,
+	y: 900,
 	z: 100,
 	deltaX: 0,
 	deltaY: 0,
@@ -11,7 +11,7 @@ const ball = {
 	offsetY: -11,
 	rollResistance: 0.99,
 	playerId: null,
-	topBoundState: 0,
+	boundState: 0,
 
 	/**
 	 * 
@@ -126,7 +126,7 @@ const ball = {
 		}
 
 		// Bounds checks
-		ball.topGoalBoundsCheck()
+		ball.goalLineBoundsCheck()
 
 		if ( ball.x < -4 ) {
 			ball.x = -4
@@ -157,7 +157,10 @@ const ball = {
 	geometry: {
 		TOP_OF_PITCH: 8,
 		TOP_GOAL_LINE: 70,
+		BOTTOM_OF_PITCH: 1800,
+		BOTTOM_GOAL_LINE: 1730,
 		BACK_OF_THE_TOP_NET: 40,
+		BACK_OF_THE_BOTTOM_NET: 1769,
 		OUTSIDE_LEFT_POST: 508.5,
 		INSIDE_LEFT_POST: 518.5,
 		CENTRE_OF_GOAL: 608,
@@ -179,41 +182,52 @@ const ball = {
 	 * Checks the ball position and behaviour around the elements at the top of the
 	 * map: the goal nets, the posts, the backboards, etc.
 	 */
-	topGoalBoundsCheck: () => {
+	goalLineBoundsCheck: () => {
 		// Nothing doing if we're still in play!
-		if ( ball.y > ball.geometry.TOP_GOAL_LINE ) { 
-			ball.topBoundState = ball.boundStates.ON_PITCH
+		if ( ball.y > ball.geometry.TOP_GOAL_LINE && ball.y < ball.geometry.BOTTOM_GOAL_LINE ) { 
+			ball.boundState = ball.boundStates.ON_PITCH
 			return
 		}
 
-		// If the ball still thinks it's on the pitch then we might need to update its state.
-		if ( ball.topBoundState === ball.boundStates.ON_PITCH ) {
+		let backOfNet = ball.geometry.BACK_OF_THE_TOP_NET
+		let edgeOfPitch = ball.geometry.TOP_OF_PITCH
+		let goalLine = ball.geometry.TOP_GOAL_LINE
+		if ( ball.y > ball.geometry.BOTTOM_GOAL_LINE ) {
+			backOfNet = ball.geometry.BACK_OF_THE_BOTTOM_NET
+			edgeOfPitch = ball.geometry.BOTTOM_OF_PITCH
+			goalLine = ball.geometry.BOTTOM_GOAL_LINE
+		}
+
+
+		// The ball is no longer on the pitch but it it still thinks it is then we
+		// need to update its state.
+		if ( ball.boundState === ball.boundStates.ON_PITCH ) {
 			// It's quick and easy to check if the ball is too far left ...
 			if ( ball.x < ball.geometry.OUTSIDE_LEFT_POST ) {
-				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_LEFT
+				ball.boundState = ball.boundStates.OUTSIDE_GOAL_LEFT
 			}
 
 			// ... or too far right ...
 			else if ( ball.x > ball.geometry.OUTSIDE_RIGHT_POST ) {
-				ball.topBoundState = ball.boundStates.OUTSIDE_GOAL_RIGHT
+				ball.boundState = ball.boundStates.OUTSIDE_GOAL_RIGHT
 			}
 
 			// ... or over the top of the bar
 			else if ( ball.z > ball.geometry.OUTSIDE_CROSSBAR ) {
-				ball.topBoundState = ball.boundStates.OVER_THE_BAR
+				ball.boundState = ball.boundStates.OVER_THE_BAR
 			}
 
 			// The ball is on track to hit the goal.
 			else {
 				// If it's inside all the inside dimensions then it's in the goal!
 				if ( ball.x > ball.geometry.INSIDE_LEFT_POST && ball.x < ball.geometry.INSIDE_RIGHT_POST && ball.z < ball.geometry.INSIDE_CROSSBAR ) {
-					ball.topBoundState = ball.boundStates.INSIDE_GOAL
+					ball.boundState = ball.boundStates.INSIDE_GOAL
 				} 
 				
 				// Failure to miss the goal or go in the goal cleanly means the ball has hit the goal posts or bar.
 				else {
 					ball.deltaY *= -0.8
-					ball.y = ball.geometry.TOP_GOAL_LINE
+					ball.y = goalLine
 
 					// This has no bound state since the ball is still in play, so we return
 					return
@@ -222,10 +236,10 @@ const ball = {
 		}
 
 		// Inside the goal means a soft collision with the netting.
-		if ( ball.topBoundState === ball.boundStates.INSIDE_GOAL ) {
+		if ( ball.boundState === ball.boundStates.INSIDE_GOAL ) {
 			// Back of the net
-			if ( ball.y < ball.geometry.BACK_OF_THE_TOP_NET ) {
-				ball.y = ball.geometry.BACK_OF_THE_TOP_NET
+			if ( ball.y < ball.geometry.BACK_OF_THE_TOP_NET || ball.y > ball.geometry.BACK_OF_THE_BOTTOM_NET ) {
+				ball.y = backOfNet
 				ball.deltaY *= -0.05
 				ball.deltaX *= 0.1
 			}
@@ -238,20 +252,20 @@ const ball = {
 			return
 		}
 
-		// Collision off the back boards (or the top of the screen)
-		if ( ball.y < ball.geometry.TOP_OF_PITCH ) {
-			ball.y = ball.geometry.TOP_OF_PITCH
+		// Collision off the back boards (or the top/bottom of the screen)
+		if ( ball.y < ball.geometry.TOP_OF_PITCH || ball.y > ball.geometry.BOTTOM_OF_PITCH ) {
+			ball.y = edgeOfPitch
 			ball.deltaX *= 0.5
 			ball.deltaY *= -0.1
 		}
 
-		if ( ball.x > ball.geometry.OUTSIDE_LEFT_POST && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
+		if ( ball.x > ball.geometry.OUTSIDE_LEFT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
 			ball.x = ball.geometry.OUTSIDE_LEFT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
 		}
 
-		if ( ball.x < ball.geometry.OUTSIDE_RIGHT_POST && ball.topBoundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
+		if ( ball.x < ball.geometry.OUTSIDE_RIGHT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
 			ball.x = ball.geometry.OUTSIDE_RIGHT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
