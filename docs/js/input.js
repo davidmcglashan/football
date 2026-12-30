@@ -1,4 +1,4 @@
-const input = {
+var input = {
 	latches: {},
 	durations: {},
 	previous: {},
@@ -11,7 +11,7 @@ const input = {
 		document.addEventListener( 'keyup', input.keyUp )
 		document.addEventListener( 'mousemove', input.mouseMoved )
 		input.readPitchDimensions()
-		input.viewport = document.getElementById( 'viewport' )
+		input.viewport = document.getElementById( '-viewport' )
 	},
 
 	/**
@@ -20,7 +20,7 @@ const input = {
 	 */
 	pitch: { x:0, y: 0 },
 	readPitchDimensions: () => {
-		let pitch = document.getElementById( 'pitch' )
+		let pitch = document.getElementById( '-pitch' )
 		let bounds = pitch.getBoundingClientRect()
 		input.pitch.x = bounds.x
 		input.pitch.y = bounds.y

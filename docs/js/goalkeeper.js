@@ -1,4 +1,4 @@
-const goalkeeper = {
+var goalkeeper = {
 	geometry: {
 		TOP_GOAL_LINE: 70,
 		INSIDE_LEFT_POST: 520.5,

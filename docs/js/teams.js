@@ -1,4 +1,4 @@
-const teams = {
+var teams = {
 	home: [],
 	away: [],
 	byId: [],
@@ -10,7 +10,7 @@ const teams = {
 		// Give both teams a goalkeeper
 		teams.home.push(
 			{
-				id: 'goalkeeper1',
+				id: '-goalkeeper1',
 				x: 602.5,
 				y: 108,
 				trackSpeed: 0.05,
@@ -27,7 +27,7 @@ const teams = {
 		)
 		teams.away.push(
 			{
-				id: 'goalkeeper2',
+				id: '-goalkeeper2',
 				x: 602.5,
 				y: 108,
 				trackSpeed: 0.05,
@@ -48,7 +48,7 @@ const teams = {
 			teams.home.push(
 				{
 					baseClock: random.get( 500,1500 ),
-					id: `home-${i}`,
+					id: `-home-${i}`,
 					x: -500 + (i*50),
 					y: 1000,
 					deltaX: 0,
@@ -66,7 +66,7 @@ const teams = {
 			teams.away.push(
 				{
 					baseClock: random.get( 500,1500 ),
-					id: `away-${i}`,
+					id: `-away-${i}`,
 					x: 0 - (i*50),
 					y: 800,
 					deltaX: 0,
@@ -94,7 +94,7 @@ const teams = {
 		}
 
 		// Put <div>s on the pitch
-		let pitch = document.getElementById( 'pitch' )
+		let pitch = document.getElementById( '-pitch' )
 		let counter = 1
 		for ( let plyr of teams.home ) {
 			let elem = document.createElement( 'div' )
@@ -123,36 +123,36 @@ const teams = {
 	 */
 	kickOff: () => {
 		for ( let i=1; i<5; i++) {
-			let plyr = teams.byId[`home-${i}`]
+			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 1400
 			plyr.timer = 1
 			
-			plyr = teams.byId[`away-${i}`]
+			plyr = teams.byId[`-away-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 400
 			plyr.timer = 1
 		}
 
 		for ( let i=5; i<8; i++) {
-			let plyr = teams.byId[`home-${i}`]
+			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX =  100 + (i-4)*250
 			plyr.originY = 1200
 			plyr.timer = 1
 
-			plyr = teams.byId[`away-${i}`]
+			plyr = teams.byId[`-away-${i}`]
 			plyr.originX =  100 + (i-4)*250
 			plyr.originY = 600
 			plyr.timer = 1	
 		}
 
 		for ( let i=8; i<11; i++) {
-			let plyr = teams.byId[`home-${i}`]
+			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX = 200 + (i-7)*200
 			plyr.originY = 910
 			plyr.timer = 1
 
-			plyr = teams.byId[`away-${i}`]
+			plyr = teams.byId[`-away-${i}`]
 			plyr.originX = 100 + (i-7)*250
 			plyr.originY = i === 9 ? 750 : 800
 			plyr.timer = 1	

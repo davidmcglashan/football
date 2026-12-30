@@ -1,4 +1,4 @@
-const geometry = {
+var geometry = {
 	/**
 	 * Returns the facing direction described by an object using the two
 	 * supplied deltas for movement.

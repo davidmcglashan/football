@@ -1,4 +1,4 @@
-const drawloop = {
+var drawloop = {
 	previousTime: 0,
 	animationCounter: 0,
 	animationDelta: 100,

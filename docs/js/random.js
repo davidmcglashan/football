@@ -1,4 +1,4 @@
-const random = {
+var random = {
 	SEED: 0,
 
 	/**

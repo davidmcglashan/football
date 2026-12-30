@@ -3,19 +3,12 @@
 	<head>
 		<title>Football</title>
 		<link rel="stylesheet" href="css/football.css"/>
-		<script type="text/javascript" src="js/random.js"></script>
-		<script type="text/javascript" src="js/drawloop.js"></script>
-		<script type="text/javascript" src="js/teams.js"></script>
-		<script type="text/javascript" src="js/player.js"></script>
-		<script type="text/javascript" src="js/goalkeeper.js"></script>
-		<script type="text/javascript" src="js/ball.js"></script>
-		<script type="text/javascript" src="js/input.js"></script>
-		<script type="text/javascript" src="js/geometry.js"></script>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Contrail+One:wght@300;400;700&display=swap" rel="stylesheet">	</head>
+		<script type="text/javascript" src="js/football.js"></script>
 	<body>
-		<ul id="keys">
+		<ul id="-keys">
 			<li>Q &mdash; Run to the ball</li>
 			<li>A &mdash; Run to the pointer</li>
 			<li>Z &mdash; Run to the goal</li>
@@ -29,45 +22,39 @@
 			<li>H &mdash; increase ball height</li>
 			<li>G &mdash; Ball subject to gravity</li>
 		</ul>
-		<div id="data"></div>
-		<div id="viewport">
-			<div id="pitch">
-				<div id="tophalf">
-					<div id="top6yard"></div>
-					<div id="top18yard"></div>
-					<div id="topd"><div></div></div>
-					<div id="topgoalframe"></div>
-					<div id="toplflag"></div>
-					<div id="toplflagcircle"><div></div></div>
-					<div id="toprflag"></div>
-					<div id="toprflagcircle"><div></div></div>
-					<div id="topspot"></div>
+		<div id="-data"></div>
+		<div id="-viewport">
+			<div id="-pitch">
+				<div id="-tophalf">
+					<div id="-top6yard"></div>
+					<div id="-top18yard"></div>
+					<div id="-topd"><div></div></div>
+					<div id="-topgoalframe"></div>
+					<div id="-toplflag"></div>
+					<div id="-toplflagcircle"><div></div></div>
+					<div id="-toprflag"></div>
+					<div id="-toprflagcircle"><div></div></div>
+					<div id="-topspot"></div>
 				</div>
-				<div id="bottomhalf">
-					<div id="bottom6yard"></div>
-					<div id="bottom18yard"></div>
-					<div id="bottomd"><div></div></div>
-					<div id="bottomlflag"></div>
-					<div id="bottomlflagcircle"><div></div></div>
-					<div id="bottomrflag"></div>
-					<div id="bottomspot"></div>
-					<div id="bottomrflagcircle"><div></div></div>
-					<div id="bottomgoalframe"></div>
+				<div id="-bottomhalf">
+					<div id="-bottom6yard"></div>
+					<div id="-bottom18yard"></div>
+					<div id="-bottomd"><div></div></div>
+					<div id="-bottomlflag"></div>
+					<div id="-bottomlflagcircle"><div></div></div>
+					<div id="-bottomrflag"></div>
+					<div id="-bottomspot"></div>
+					<div id="-bottomrflagcircle"><div></div></div>
+					<div id="-bottomgoalframe"></div>
 				</div>
-				<div id="centrecircle"></div>
-				<div id="pitchstripes"></div>
-				<div id="ballshadow"></div>
-				<div id="ball"></div>
-				<div id="marker"></div>
-				<div id="activePlayer"></div>
+				<div id="-centrecircle"></div>
+				<div id="-pitchstripes"></div>
+				<div id="-ballshadow"></div>
+				<div id="-ball"></div>
+				<div id="-marker"></div>
+				<div id="-activePlayer"></div>
 			</div>
 		</div>
-		<script>
-			teams.init()
-			goalkeeper.init()
-			ball.init()
-			drawloop.start()
-			input.init()
-		</script>
+		<script>football.go()</script>
 	</body>
 </html>

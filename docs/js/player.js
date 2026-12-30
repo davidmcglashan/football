@@ -1,4 +1,4 @@
-const player = {
+var player = {
 	activePlayer: null,
 
 	/**
@@ -146,7 +146,7 @@ const player = {
 			}
 
 			if ( plyr.id === player.activePlayer ) {
-				let elem = document.getElementById( 'activePlayer' )
+				let elem = document.getElementById( '-activePlayer' )
 				elem.style.left = `${plyr.x + plyr.offsetX + 6}px`
 				elem.style.top = `${plyr.y + plyr.offsetY - 20}px`
 				elem.style.zIndex = Math.floor( plyr.y )

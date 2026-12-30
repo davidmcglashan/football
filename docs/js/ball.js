@@ -1,4 +1,4 @@
-const ball = {
+var ball = {
 	animationCounter: 0,
 	x: 605,
 	y: 900,
@@ -17,9 +17,9 @@ const ball = {
 	 * 
 	 */
 	init: () => {
-		ball.elem = document.getElementById( 'ball' )
-		ball.shadow = document.getElementById( 'ballshadow' )
-		ball.viewport = document.getElementById( 'viewport' )
+		ball.elem = document.getElementById( '-ball' )
+		ball.shadow = document.getElementById( '-ballshadow' )
+		ball.viewport = document.getElementById( '-viewport' )
 	},
 
 	/**
@@ -302,14 +302,14 @@ const ball = {
 		ball.deltaX = 0
 		ball.deltaY = 0
 
-		let elem = document.getElementById( 'data' )
+		let elem = document.getElementById( '-data' )
 		elem.innerHTML = Math.floor( ball.x ) + ' - ' + Math.floor( ball.y )
 	},
 
 	increaseHeight: () => {
 		ball.z += 0.2
 		ball.subjectToGravity = false
-		let elem = document.getElementById( 'data' )
+		let elem = document.getElementById( '-data' )
 		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
 	},
 	
@@ -386,7 +386,7 @@ const ball = {
 		ball.destinationY = ball.geometry.TOP_GOAL_LINE
 		
 		// move the marker to this location
-		let elem = document.getElementById( 'marker' )
+		let elem = document.getElementById( '-marker' )
 		elem.style.left = `${ball.destinationX + ball.offsetX}px`
 		elem.style.top = `${ball.destinationY + ball.offsetY}px`
 		
