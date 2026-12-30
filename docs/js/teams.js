@@ -44,15 +44,12 @@ const teams = {
 		)
 
 		// Two teams of eleven
-		for ( let i=1; i<5; i++) {
+		for ( let i=1; i<11; i++) {
 			teams.home.push(
 				{
 					id: `home-${i}`,
-					originX: 100 + i*200,
-					originY: 1400,
-					x: 100 + i*200,
-					y: 1400,
-					face: 0,
+					x: -500 + (i*50),
+					y: 1000,
 					deltaX: 0,
 					deltaY: 0,
 					dribbleSpeed: 0.11,
@@ -68,97 +65,8 @@ const teams = {
 			teams.away.push(
 				{
 					id: `away-${i}`,
-					originX: 100 + i*200,
-					originY: 400,
-					x: 100 + i*200,
-					y: 400,
-					face: 8,
-					deltaX: 0,
-					deltaY: 0,
-					dribbleSpeed: 0.11,
-					runningSpeed: 0.15,
-					sprintSpeed: 0.22,
-					timer: 1,
-					offsetX: -11,
-					offsetY: -42,
-					isGoalkeeper: false,
-					squadNo: i+1
-				}
-			)		
-		}
-
-		for ( let i=5; i<8; i++) {
-			teams.home.push(
-				{
-					id: `home-${i}`,
-					originX: 100 + (i-4)*250,
-					originY: 1200,
-					x: 100 + (i-4)*250,
-					y: 1200,
-					face: 0,
-					deltaX: 0,
-					deltaY: 0,
-					dribbleSpeed: 0.11,
-					runningSpeed: 0.15,
-					sprintSpeed: 0.22,
-					timer: 1,
-					offsetX: -11,
-					offsetY: -42,
-					isGoalkeeper: false,
-					squadNo: i+1
-				}
-			)
-			teams.away.push(
-				{
-					id: `away-${i}`,
-					originX: 100 + (i-4)*250,
-					originY: 600,
-					x: 100 + (i-4)*250,
-					y: 600,
-					face: 8,
-					deltaX: 0,
-					deltaY: 0,
-					dribbleSpeed: 0.11,
-					runningSpeed: 0.15,
-					sprintSpeed: 0.22,
-					timer: 1,
-					offsetX: -11,
-					offsetY: -42,
-					isGoalkeeper: false,
-					squadNo: i+1
-				}
-			)		
-		}
-
-		for ( let i=8; i<11; i++) {
-			teams.home.push(
-				{
-					id: `home-${i}`,
-					originX: 200 + (i-7)*200,
-					originY: 910,
-					x: 200 + (i-7)*200,
-					y: 910,
-					face: 0,
-					deltaX: 0,
-					deltaY: 0,
-					dribbleSpeed: 0.11,
-					runningSpeed: 0.15,
-					sprintSpeed: 0.22,
-					timer: 1,
-					offsetX: -11,
-					offsetY: -42,
-					isGoalkeeper: false,
-					squadNo: i+1
-				}
-			)
-			teams.away.push(
-				{
-					id: `away-${i}`,
-					originX: 100 + (i-7)*250,
-					originY: i === 9 ? 750 : 800,
-					x: 100 + (i-7)*250,
-					y: i === 9 ? 750 : 800,
-					face: 8,
+					x: 0 - (i*50),
+					y: 800,
 					deltaX: 0,
 					deltaY: 0,
 					dribbleSpeed: 0.11,
@@ -203,6 +111,49 @@ const teams = {
 			elem.style.backgroundImage = `url('assets/${plyr.isGoalkeeper ? 'goalkeeper' : 'team_blue_white'}@2x.png')`
 			elem.setAttribute( 'id', plyr.id )
 			pitch.appendChild( elem )
+		}
+
+		teams.kickOff()
+	},
+
+	/**
+	 * Line up the teams in kick off positions
+	 */
+	kickOff: () => {
+		for ( let i=1; i<5; i++) {
+			let plyr = teams.byId[`home-${i}`]
+			plyr.originX = 100 + i*200
+			plyr.originY = 1400
+			plyr.timer = 1
+			
+			plyr = teams.byId[`away-${i}`]
+			plyr.originX = 100 + i*200
+			plyr.originY = 400
+			plyr.timer = 1
+		}
+
+		for ( let i=5; i<8; i++) {
+			let plyr = teams.byId[`home-${i}`]
+			plyr.originX =  100 + (i-4)*250
+			plyr.originY = 1200
+			plyr.timer = 1
+
+			plyr = teams.byId[`away-${i}`]
+			plyr.originX =  100 + (i-4)*250
+			plyr.originY = 600
+			plyr.timer = 1	
+		}
+
+		for ( let i=8; i<11; i++) {
+			let plyr = teams.byId[`home-${i}`]
+			plyr.originX = 200 + (i-7)*200
+			plyr.originY = 910
+			plyr.timer = 1
+
+			plyr = teams.byId[`away-${i}`]
+			plyr.originX = 100 + (i-7)*250
+			plyr.originY = i === 9 ? 750 : 800
+			plyr.timer = 1	
 		}
 	},
 };
