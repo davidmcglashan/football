@@ -47,6 +47,7 @@ const teams = {
 		for ( let i=1; i<11; i++) {
 			teams.home.push(
 				{
+					baseClock: random.get( 500,1500 ),
 					id: `home-${i}`,
 					x: -500 + (i*50),
 					y: 1000,
@@ -64,6 +65,7 @@ const teams = {
 			)
 			teams.away.push(
 				{
+					baseClock: random.get( 500,1500 ),
 					id: `away-${i}`,
 					x: 0 - (i*50),
 					y: 800,

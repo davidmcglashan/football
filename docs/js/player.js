@@ -43,19 +43,24 @@ const player = {
 
 		// What speed are we moving at? Dribbling is slower than running which is slower than sprinting.
 		// Divide the distance by whichever speed to get new timer value
+		let time = 0
 		if ( input.latches['s'] ) {
-			plyr.timer = dist / plyr.sprintSpeed
+			time = dist / plyr.sprintSpeed
 		} else if ( ball.playerId === plyr.id ) {
-			plyr.timer = dist / plyr.dribbleSpeed
+			time = dist / plyr.dribbleSpeed
 		} else {
-			plyr.timer = dist / plyr.runningSpeed
+			time = dist / plyr.runningSpeed
 		}
 
 		// scale the timer by the x & y distances to get deltas for each x & y. This is how much the player
 		// moves by per frame.
-		plyr.deltaX = distX / plyr.timer
-		plyr.deltaY = distY / plyr.timer
+		plyr.deltaX = distX / time
+		plyr.deltaY = distY / time
 		plyr.face = geometry.getFace( plyr.deltaX, plyr.deltaY )
+
+		// Set the player's timer to the value of time, or their base clock, which ever
+		// is the smallest. When this runs out the player will re-evaluate.
+		plyr.timer = Math.min( time, plyr.baseClock )
 	},
 
 	update: ( delta ) => {
@@ -92,7 +97,7 @@ const player = {
 			}
 
 			// If the player has no timer then move them to an origin point
-			if ( plyr.timer < 1 && plyr.id !== player.activePlayer ) {
+			if ( plyr.timer < 1 ) { //&& plyr.id !== player.activePlayer ) {
 				player.moveToOrigin( plyr )
 			}
 
