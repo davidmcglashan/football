@@ -1,11 +1,6 @@
 var goalkeeper = {
 	geometry: {
-		TOP_GOAL_LINE: 70,
-		INSIDE_LEFT_POST: 520.5,
-		INSIDE_RIGHT_POST: 684.5,
-		CENTRE_OF_PITCH: 602.5,
-		TOP_CONCERN: 300,
-		RESET_Y: 108
+		TOP_CONCERN: 300
 	},
 
 	init: () => {
@@ -130,7 +125,7 @@ var goalkeeper = {
 		}
 
 		// This is a very convenient shorthand for the geometry object used a lot in this func.
-		let geo = goalkeeper.geometry
+		let geo = geometry.pitch
 
 		let nx = gk.x
 		let speed = gk.trackSpeed
@@ -144,7 +139,7 @@ var goalkeeper = {
 		let ny = by - geo.TOP_GOAL_LINE
 		ny = geo.TOP_GOAL_LINE + ny*0.15
 		ny = Math.max( ny, geo.TOP_GOAL_LINE )
-		ny = Math.min( ny, geo.TOP_CONCERN )
+		ny = Math.min( ny, goalkeeper.geometry.TOP_CONCERN )
 
 		// Is the ball heading towards the goal quickly?
 		//if ( ball.deltaY > 0 && dsq < 1000 ) {
@@ -157,7 +152,7 @@ var goalkeeper = {
 		//}
 
 		// Is the ball close enough to do something rash?
-		if ( bx > geo.INSIDE_LEFT_POST - 30 && bx < geo.INSIDE_RIGHT_POST + 30 && ball.y > geo.TOP_GOAL_LINE && by < geo.TOP_CONCERN && ball.playerId === null ) {
+		if ( bx > geo.INSIDE_LEFT_POST - 30 && bx < geo.INSIDE_RIGHT_POST + 30 && ball.y > geo.TOP_GOAL_LINE && by < goalkeeper.geometry.TOP_CONCERN && ball.playerId === null ) {
 			nx = bx
 			speed = gk.runningSpeed
 		} 

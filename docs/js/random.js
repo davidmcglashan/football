@@ -12,6 +12,36 @@ var random = {
 	},
 
 	/**
+	 * Perform a weighted random based on the object passed in. Each value in
+	 * the object is an integer weight, or an object containing an integer weight
+	 * attr.
+	 */
+	weighted: ( obj ) => {
+		let total = 0
+		for ( let [key,value] of Object.entries( obj ) ) {
+  			if ( typeof value === 'number' ) {
+				total += value
+			} else if ( typeof value === 'object' ) {
+				total += value.weight
+			}
+		}
+
+		let rand = random.get(1,total)
+		total = 0
+
+		for ( let [key,value] of Object.entries( obj ) ) {
+  			if ( typeof value === 'number' ) {
+				total += value
+			} else if ( typeof value === 'object' ) {
+				total += value.weight
+			}
+			if ( total >= rand ) {
+				return key
+			}
+		}
+	},
+
+	/**
 	 * Does random numbers based on the global SEED which is manipulated a bit!
 	 * https://stackoverflow.com/a/65793426
 	 */ 

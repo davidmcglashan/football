@@ -1,4 +1,46 @@
 var geometry = {
+	// Pitch geometry
+	pitch: { 
+		TOP_OF_PITCH: 8,
+		TOP_GOAL_LINE: 70,
+		TOP_THIRD: 623,
+		HALFWAY_LINE: 900,
+		BOTTOM_THIRD: 1176,
+		BOTTOM_GOAL_LINE: 1730,
+		BOTTOM_OF_PITCH: 1800,
+
+		LEFT_WING: 400,
+		CENTRE_OF_GOAL: 608,
+		RIGHT_WING: 800,
+
+		LEFT_OF_PITCH: 0,
+		LEFT_TOUCHLINE: 40,
+		RIGHT_TOUCHLINE: 1160,
+		RIGHT_OF_PITCH: 1200,
+
+		// Goal frame
+		BACK_OF_THE_TOP_NET: 40,
+		BACK_OF_THE_BOTTOM_NET: 1769,
+		OUTSIDE_LEFT_POST: 508.5,
+		INSIDE_LEFT_POST: 518.5,
+		INSIDE_RIGHT_POST: 682.5,
+		OUTSIDE_RIGHT_POST: 692.5,
+		INSIDE_CROSSBAR: 56,
+		OUTSIDE_CROSSBAR: 65
+	},
+
+	thirds: { 
+		ATTACKING: 'AT',
+		MIDDLE: 'MT',
+		DEFENSIVE: 'DT'
+	},
+
+	wings: { 
+		LEFT: 'LW',
+		CENTRE: 'CW',
+		RIGHT: 'RW'
+	},
+
 	/**
 	 * Returns the facing direction described by an object using the two
 	 * supplied deltas for movement.
@@ -69,11 +111,28 @@ var geometry = {
 		return diff
 	},
 
+	/**
+	 * Find the nearest home player to the the passed in coords
+	 */
 	nearestHomePlayer: ( x, y ) => {
+		return geometry.nearestPlayer( x, y, teams.home )
+	},
+
+	/**
+	 * Find the nearest home player to the the passed in coords
+	 */
+	nearestAwayPlayer: ( x, y ) => {
+		return geometry.nearestPlayer( x, y, teams.away )
+	},
+
+	/**
+	 * Find the nearest player of any team to the the passed in coords
+	 */
+	nearestPlayer: ( x, y, plyrs = teams.all ) => {
 		let distance = 100000000
 		let nearest = null
 
-		for ( let plyr of teams.home ) {
+		for ( let plyr of plyrs ) {
 			// Not goalkeepers.
 			if ( plyr.isGoalkeeper || plyr.ignoreTimer > 0 ) {
 				continue

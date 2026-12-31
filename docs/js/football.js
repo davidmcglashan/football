@@ -16,6 +16,7 @@ var football = {
 		'input',
 		'match',
 		'drawloop',
+		'tactic'
 	],
 
 	/**

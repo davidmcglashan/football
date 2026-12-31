@@ -45,56 +45,87 @@ var ball = {
 		if ( ball.playerId ) {
 			ball.moveWithPlayer()
 		} else {
-			// Update the ball's x&y values to their new positions
-			ball.x = ball.x + ball.deltaX*delta
-			ball.y = ball.y + ball.deltaY*delta
-			ball.deltaX *= ball.rollResistance
-			ball.deltaY *= ball.rollResistance
+			ball.move()
+			ball.checkForPlayerCapture()
+		}
+			
+		ball.checkForGoalkeeperCapture()
+		ball.moveWithGravity()
 
-			let speedSq = (ball.deltaX * ball.deltaX) + (ball.deltaY * ball.deltaY)
-			if ( speedSq < 0.05 ) {
-				ball.destinationX = null
-				ball.destinationY = null
-			}
+		// Bounds checks
+		ball.goalLineBoundsCheck()
 
-			// Is the ball near a player?
-			if ( ball.captureClock > 0 ) {
-				ball.captureClock -= 1
-			} else {
-				// Ball must be low enough to collide with a player
-				if ( ball.z < 37 ) {
-					for ( let pl of teams.all ) {
-						let dx = ball.x - pl.x
-						let dy = ball.y - pl.y
-						let d = dx*dx + dy*dy
+		// Move the sprite's position.
+		ball.elem.style.left =  `${ball.x + ball.offsetX}px`
+		ball.elem.style.top = `${ball.y - ball.z + ball.offsetY}px`
+		ball.elem.style.zIndex = Math.floor( ball.y )
+		ball.shadow.style.left =  `${ball.x + ball.z/2 + ball.offsetX + 2}px`
+		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
 
-						// The ball is close enough to interact with this player.
-						if ( d < 200 ) {
-							ball.captureClock = 5
+		// Finally, adjust the viewport
+		let offsetY = ball.viewport.getBoundingClientRect().height/2
+		ball.viewport.scrollTop = ball.y - offsetY
 
-							// If the ball is above knee height it can't be controlled, but will be knocked ahead of the player
-							if ( ball.z > 10 ) {
-								ball.deltaX = pl.deltaX * 1.5
-								ball.deltaY = pl.deltaY * 1.5
-								ball.subjectToGravity = true
-							} 
+	},
 
-							// The ball 'belongs' to this player now
-							else {
-								ball.playerId = pl.id
-								player.activePlayer = pl.id
+	move: () => {
+		// Update the ball's x&y values to their new positions
+		ball.x = ball.x + ball.deltaX*delta
+		ball.y = ball.y + ball.deltaY*delta
+		ball.deltaX *= ball.rollResistance
+		ball.deltaY *= ball.rollResistance
 
-								// Stop any vertical movement
-								ball.deltaZ = 0
-								ball.z = 0
-							}
-							return
+		let speedSq = (ball.deltaX * ball.deltaX) + (ball.deltaY * ball.deltaY)
+		if ( speedSq < 0.05 ) {
+			ball.destinationX = null
+			ball.destinationY = null
+		}
+	},
+
+	checkForPlayerCapture: () => {
+		// Only do this when play is active.
+		if ( match.state !== match.states.PLAYING ) { return }
+
+		// Is the ball near a player?
+		if ( ball.captureClock > 0 ) {
+			ball.captureClock -= 1
+		} else {
+			// Ball must be low enough to collide with a player
+			if ( ball.z < 37 ) {
+				for ( let pl of teams.all ) {
+					let dx = ball.x - pl.x
+					let dy = ball.y - pl.y
+					let d = dx*dx + dy*dy
+
+					// The ball is close enough to interact with this player.
+					if ( d < 200 ) {
+						ball.captureClock = 5
+
+						// If the ball is above knee height it can't be controlled, but will be knocked ahead of the player
+						if ( ball.z > 10 ) {
+							ball.deltaX = pl.deltaX * 1.5
+							ball.deltaY = pl.deltaY * 1.5
+							ball.subjectToGravity = true
+						} 
+
+						// The ball 'belongs' to this player now
+						else {
+							ball.playerId = pl.id
+							match.possession = pl.alignment
+							player.activePlayer = pl.id
+
+							// Stop any vertical movement
+							ball.deltaZ = 0
+							ball.z = 0
 						}
+						return
 					}
 				}
 			}
 		}
-			
+	},
+
+	checkForGoalkeeperCapture: () => {
 		// Check collisions with the goalkeepers
 		if ( ball.z < 37 ) {
 			let gk = goalkeeper.away
@@ -108,7 +139,9 @@ var ball = {
 				ball.deltaY *= -0.5
 			}
 		}
+	},
 
+	moveWithGravity: () => {
 		// If the ball is in the air subject it to gravity.
 		if ( ball.z > 0 && ball.subjectToGravity ) {
 			ball.z = ball.z + ball.deltaZ*delta
@@ -124,50 +157,6 @@ var ball = {
 				}
 			}
 		}
-
-		// Bounds checks
-		ball.goalLineBoundsCheck()
-
-		if ( ball.x < -4 ) {
-			ball.x = -4
-			ball.deltaX *= -1
-		}
-		if ( ball.x > 1192 ) {
-			ball.x = 1192
-			ball.deltaX *= -1
-		}
-		if ( ball.y > 1800 ) {
-			ball.y = 1800
-			ball.deltaY *= -1
-		}
-
-		// Move the sprite's position.
-		ball.elem.style.left =  `${ball.x + ball.offsetX}px`
-		ball.elem.style.top = `${ball.y - ball.z + ball.offsetY}px`
-		ball.elem.style.zIndex = Math.floor( ball.y )
-		ball.shadow.style.left =  `${ball.x + ball.z/2 + ball.offsetX + 2}px`
-		ball.shadow.style.top = `${ball.y - ball.z/2 + ball.offsetY + 6}px`
-
-		// Finally, adjust the viewport
-		let offsetY = ball.viewport.getBoundingClientRect().height/2
-		ball.viewport.scrollTop = ball.y - offsetY
-
-	},
-
-	geometry: {
-		TOP_OF_PITCH: 8,
-		TOP_GOAL_LINE: 70,
-		BOTTOM_OF_PITCH: 1800,
-		BOTTOM_GOAL_LINE: 1730,
-		BACK_OF_THE_TOP_NET: 40,
-		BACK_OF_THE_BOTTOM_NET: 1769,
-		OUTSIDE_LEFT_POST: 508.5,
-		INSIDE_LEFT_POST: 518.5,
-		CENTRE_OF_GOAL: 608,
-		INSIDE_RIGHT_POST: 682.5,
-		OUTSIDE_RIGHT_POST: 692.5,
-		INSIDE_CROSSBAR: 56,
-		OUTSIDE_CROSSBAR: 65
 	},
 
 	boundStates: {
@@ -183,19 +172,29 @@ var ball = {
 	 * map: the goal nets, the posts, the backboards, etc.
 	 */
 	goalLineBoundsCheck: () => {
+		// X checks are quick so always do those
+		if ( ball.x < geometry.pitch.LEFT_OF_PITCH ) {
+			ball.x = geometry.pitch.LEFT_OF_PITCH
+			ball.deltaX *= -1
+		}
+		if ( ball.x > geometry.pitch.RIGHT_OF_PITCH ) {
+			ball.x = geometry.pitch.RIGHT_OF_PITCH
+			ball.deltaX *= -1
+		}
+
 		// Nothing doing if we're still in play!
-		if ( ball.y > ball.geometry.TOP_GOAL_LINE && ball.y < ball.geometry.BOTTOM_GOAL_LINE ) { 
+		if ( ball.y > geometry.pitch.TOP_GOAL_LINE && ball.y < geometry.pitch.BOTTOM_GOAL_LINE ) { 
 			ball.boundState = ball.boundStates.ON_PITCH
 			return
 		}
 
-		let backOfNet = ball.geometry.BACK_OF_THE_TOP_NET
-		let edgeOfPitch = ball.geometry.TOP_OF_PITCH
-		let goalLine = ball.geometry.TOP_GOAL_LINE
-		if ( ball.y > ball.geometry.BOTTOM_GOAL_LINE ) {
-			backOfNet = ball.geometry.BACK_OF_THE_BOTTOM_NET
-			edgeOfPitch = ball.geometry.BOTTOM_OF_PITCH
-			goalLine = ball.geometry.BOTTOM_GOAL_LINE
+		let backOfNet = geometry.pitch.BACK_OF_THE_TOP_NET
+		let edgeOfPitch = geometry.pitch.TOP_OF_PITCH
+		let goalLine = geometry.pitch.TOP_GOAL_LINE
+		if ( ball.y > geometry.pitch.BOTTOM_GOAL_LINE ) {
+			backOfNet = geometry.pitch.BACK_OF_THE_BOTTOM_NET
+			edgeOfPitch = geometry.pitch.BOTTOM_OF_PITCH
+			goalLine = geometry.pitch.BOTTOM_GOAL_LINE
 		}
 
 
@@ -203,24 +202,24 @@ var ball = {
 		// need to update its state.
 		if ( ball.boundState === ball.boundStates.ON_PITCH ) {
 			// It's quick and easy to check if the ball is too far left ...
-			if ( ball.x < ball.geometry.OUTSIDE_LEFT_POST ) {
+			if ( ball.x < geometry.pitch.OUTSIDE_LEFT_POST ) {
 				ball.boundState = ball.boundStates.OUTSIDE_GOAL_LEFT
 			}
 
 			// ... or too far right ...
-			else if ( ball.x > ball.geometry.OUTSIDE_RIGHT_POST ) {
+			else if ( ball.x > geometry.pitch.OUTSIDE_RIGHT_POST ) {
 				ball.boundState = ball.boundStates.OUTSIDE_GOAL_RIGHT
 			}
 
 			// ... or over the top of the bar
-			else if ( ball.z > ball.geometry.OUTSIDE_CROSSBAR ) {
+			else if ( ball.z > geometry.pitch.OUTSIDE_CROSSBAR ) {
 				ball.boundState = ball.boundStates.OVER_THE_BAR
 			}
 
 			// The ball is on track to hit the goal.
 			else {
 				// If it's inside all the inside dimensions then it's in the goal!
-				if ( ball.x > ball.geometry.INSIDE_LEFT_POST && ball.x < ball.geometry.INSIDE_RIGHT_POST && ball.z < ball.geometry.INSIDE_CROSSBAR ) {
+				if ( ball.x > geometry.pitch.INSIDE_LEFT_POST && ball.x < geometry.pitch.INSIDE_RIGHT_POST && ball.z < geometry.pitch.INSIDE_CROSSBAR ) {
 					ball.boundState = ball.boundStates.INSIDE_GOAL
 				} 
 				
@@ -238,14 +237,14 @@ var ball = {
 		// Inside the goal means a soft collision with the netting.
 		if ( ball.boundState === ball.boundStates.INSIDE_GOAL ) {
 			// Back of the net
-			if ( ball.y < ball.geometry.BACK_OF_THE_TOP_NET || ball.y > ball.geometry.BACK_OF_THE_BOTTOM_NET ) {
+			if ( ball.y < geometry.pitch.BACK_OF_THE_TOP_NET || ball.y > geometry.pitch.BACK_OF_THE_BOTTOM_NET ) {
 				ball.y = backOfNet
 				ball.deltaY *= -0.05
 				ball.deltaX *= 0.1
 			}
 
 			// Inside sides
-			if ( ball.x < ball.geometry.INSIDE_LEFT_POST || ball.x > ball.geometry.INSIDE_RIGHT_POST ) {
+			if ( ball.x < geometry.pitch.INSIDE_LEFT_POST || ball.x > geometry.pitch.INSIDE_RIGHT_POST ) {
 				ball.deltaX = 0
 			}
 
@@ -253,20 +252,20 @@ var ball = {
 		}
 
 		// Collision off the back boards (or the top/bottom of the screen)
-		if ( ball.y < ball.geometry.TOP_OF_PITCH || ball.y > ball.geometry.BOTTOM_OF_PITCH ) {
+		if ( ball.y < geometry.pitch.TOP_OF_PITCH || ball.y > geometry.pitch.BOTTOM_OF_PITCH ) {
 			ball.y = edgeOfPitch
 			ball.deltaX *= 0.5
 			ball.deltaY *= -0.1
 		}
 
-		if ( ball.x > ball.geometry.OUTSIDE_LEFT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
-			ball.x = ball.geometry.OUTSIDE_LEFT_POST
+		if ( ball.x > geometry.pitch.OUTSIDE_LEFT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_LEFT ) {
+			ball.x = geometry.pitch.OUTSIDE_LEFT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
 		}
 
-		if ( ball.x < ball.geometry.OUTSIDE_RIGHT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
-			ball.x = ball.geometry.OUTSIDE_RIGHT_POST
+		if ( ball.x < geometry.pitch.OUTSIDE_RIGHT_POST && ball.boundState === ball.boundStates.OUTSIDE_GOAL_RIGHT ) {
+			ball.x = geometry.pitch.OUTSIDE_RIGHT_POST
 			ball.deltaX = 0
 			ball.deltaY *= 0.1
 		}
@@ -276,7 +275,10 @@ var ball = {
 	 * The ball is in a player's possession and so moves with them.
 	 */
 	moveWithPlayer: () => {
-		let pl = teams.byId[player.activePlayer]
+		// Only do this when play is active.
+		if ( match.state !== match.states.PLAYING ) { return }
+
+		let pl = teams.byId[ball.playerId]
 
 		// Update the model values to their new positions. 100 is the dribble distance
 		// in front of the player.
@@ -337,8 +339,8 @@ var ball = {
 		let height = 0 - Math.max( 0.4, duration / 300 )
 		
 		// Shots are aimed at the middle of the goal.
-		let x = isShot ? ball.geometry.CENTRE_OF_GOAL + ball.offsetX : input.mouse.x - input.pitch.x
-		let y = isShot ? ball.geometry.TOP_GOAL_LINE : input.mouse.y - input.pitch.y
+		let x = isShot ? geometry.pitch.CENTRE_OF_GOAL + ball.offsetX : input.mouse.x - input.pitch.x
+		let y = isShot ? geometry.pitch.TOP_GOAL_LINE : input.mouse.y - input.pitch.y
 		
 		// Set the power to maximum.
 		let power = isShot ? -0.8 : -0.5
@@ -381,9 +383,9 @@ var ball = {
 		// Work out where on the top goal line this ball will go out and
 		// mark this as the destination for the goalkeeper to consider.
 		let ratio = distX / distY
-		let newX = (ball.y - ball.geometry.TOP_GOAL_LINE) * ratio
+		let newX = (ball.y - geometry.pitch.TOP_GOAL_LINE) * ratio
 		ball.destinationX = ball.x - newX
-		ball.destinationY = ball.geometry.TOP_GOAL_LINE
+		ball.destinationY = geometry.pitch.TOP_GOAL_LINE
 		
 		// move the marker to this location
 		let elem = document.getElementById( '-marker' )
@@ -415,4 +417,32 @@ var ball = {
 		ball.deltaY = 1.25 * pl.deltaY
 		ball.playerId = null
 	},
+
+	/**
+	 * Returns the third of the pitch the ball is in: defensive, middle, attacking
+	 * relative to the alignment passed in.
+	 */
+	whichThird: ( alignment ) => {
+		if ( ball.y < geometry.pitch.TOP_THIRD ) {
+			return alignment === teams.alignment.HOME ? geometry.thirds.ATTACKING : geometry.thirds.DEFENSIVE
+		} else if ( ball.y > geometry.pitch.BOTTOM_THIRD ) {
+			return alignment === teams.alignment.HOME ? geometry.thirds.DEFENSIVE : geometry.thirds.ATTACKING
+		} else {
+			return geometry.thirds.MIDDLE
+		}
+	},
+
+	/**
+	 * Returns the wing of the pitch the ball is in: left, centre, right
+	 * relative to the alignment passed in.
+	 */
+	whichWing: ( alignment ) => {
+		if ( ball.x < geometry.pitch.LEFT_WING ) {
+			return alignment === teams.alignment.HOME ? geometry.wings.LEFT : geometry.wings.RIGHT
+		} else if ( ball.y > geometry.pitch.RIGHT_WING ) {
+			return alignment === teams.alignment.HOME ? geometry.wings.RIGHT : geometry.wings.LEFT
+		} else {
+			return geometry.wings.CENTRE
+		}
+	} 
 };

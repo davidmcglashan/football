@@ -3,6 +3,11 @@ var teams = {
 	away: [],
 	byId: [],
 
+	alignment: {
+		HOME: 1,
+		AWAY: 2
+	},
+
 	/**
 	 * Set up the home and away teams.
 	 */
@@ -11,6 +16,7 @@ var teams = {
 		teams.home.push(
 			{
 				id: '-goalkeeper1',
+				alignment: teams.alignment.HOME,
 				x: 602.5,
 				y: 108,
 				trackSpeed: 0.05,
@@ -28,6 +34,7 @@ var teams = {
 		teams.away.push(
 			{
 				id: '-goalkeeper2',
+				alignment: teams.alignment.AWAY,
 				x: 602.5,
 				y: 108,
 				trackSpeed: 0.05,
@@ -44,40 +51,44 @@ var teams = {
 		)
 
 		// Two teams of eleven
-		for ( let i=1; i<11; i++) {
+		for ( let i=1; i<2; i++) {
 			teams.home.push(
 				{
-					baseClock: random.get( 500,1500 ),
+					baseClock: random.get( 1000,1500 ),
+					alignment: teams.alignment.HOME,
 					id: `-home-${i}`,
 					x: -500 + (i*50),
 					y: 1000,
 					deltaX: 0,
 					deltaY: 0,
+					trackSpeed: 0.05,
 					dribbleSpeed: 0.11,
 					runningSpeed: 0.15,
 					sprintSpeed: 0.22,
 					timer: 1,
 					offsetX: -11,
 					offsetY: -42,
-					isGoalkeeper: false,
+					tactic: tactic.leftback,
 					squadNo: i+1
 				}
 			)
 			teams.away.push(
 				{
-					baseClock: random.get( 500,1500 ),
+					baseClock: random.get( 1000,1500 ),
+					alignment: teams.alignment.AWAY,
 					id: `-away-${i}`,
 					x: 0 - (i*50),
 					y: 800,
 					deltaX: 0,
 					deltaY: 0,
+					trackSpeed: 0.05,
 					dribbleSpeed: 0.11,
 					runningSpeed: 0.15,
 					sprintSpeed: 0.22,
 					timer: 1,
 					offsetX: -11,
 					offsetY: -42,
-					isGoalkeeper: false,
+					tactic: tactic.leftback,
 					squadNo: i+1
 				}
 			)		
@@ -122,7 +133,7 @@ var teams = {
 	 * Line up the teams in kick off positions
 	 */
 	kickOff: () => {
-		for ( let i=1; i<5; i++) {
+		for ( let i=1; i<2; i++) {
 			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 1400
@@ -134,28 +145,28 @@ var teams = {
 			plyr.timer = 1
 		}
 
-		for ( let i=5; i<8; i++) {
-			let plyr = teams.byId[`-home-${i}`]
-			plyr.originX =  100 + (i-4)*250
-			plyr.originY = 1200
-			plyr.timer = 1
+		// for ( let i=5; i<8; i++) {
+		// 	let plyr = teams.byId[`-home-${i}`]
+		// 	plyr.originX =  100 + (i-4)*250
+		// 	plyr.originY = 1200
+		// 	plyr.timer = 1
 
-			plyr = teams.byId[`-away-${i}`]
-			plyr.originX =  100 + (i-4)*250
-			plyr.originY = 600
-			plyr.timer = 1	
-		}
+		// 	plyr = teams.byId[`-away-${i}`]
+		// 	plyr.originX =  100 + (i-4)*250
+		// 	plyr.originY = 600
+		// 	plyr.timer = 1	
+		// }
 
-		for ( let i=8; i<11; i++) {
-			let plyr = teams.byId[`-home-${i}`]
-			plyr.originX = 200 + (i-7)*200
-			plyr.originY = 910
-			plyr.timer = 1
+		// for ( let i=8; i<11; i++) {
+		// 	let plyr = teams.byId[`-home-${i}`]
+		// 	plyr.originX = 200 + (i-7)*200
+		// 	plyr.originY = 910
+		// 	plyr.timer = 1
 
-			plyr = teams.byId[`-away-${i}`]
-			plyr.originX = 100 + (i-7)*250
-			plyr.originY = i === 9 ? 750 : 800
-			plyr.timer = 1	
-		}
+		// 	plyr = teams.byId[`-away-${i}`]
+		// 	plyr.originX = 100 + (i-7)*250
+		// 	plyr.originY = i === 9 ? 750 : 800
+		// 	plyr.timer = 1	
+		// }
 	},
 };

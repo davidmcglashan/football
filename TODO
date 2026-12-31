@@ -6,6 +6,26 @@
   - each player performs an upadte() depending on their position, posession etc.
     - every player moves until their clock runs out
 	  - they re-evaluate and set a new clock: base timer + random()
+	  - each player has a tactic:{} attr
+	    - IP - individual possession
+		- TP - team possession
+		- NP - not in possession (no overall possession looks to player nearest ball)
+		- DT - ball in defensive third
+		- MT - ball in middle third
+		- AT - ball in attacking third
+		- LW - ball on left wing
+		- RW - ball on right wing
+		- CW - ball in central area
+		- XO - close opposition
+		- NO - near opposition
+		- FO - far opposition
+	    - give weights or values to various outcomes:
+		  - IPDT => hoof: 10, pass: 3, dribble: 2
+		  - TPDT => wingPosition: 10%, linePosition: 20%
+		  - NPDTXO => tackle: 8, press: 2
+		  - IPATFO => headToGoal: 1
+		  - IPATNO => headToGoal: 1, shoot: 1
+		  - IPATXO => headToGoal: 1, shoot: 3
   - defenders 
     - track the ball at a given %age y and a positional x-value
 	- approach the ball if no one else is nearer

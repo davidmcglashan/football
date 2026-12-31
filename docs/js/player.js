@@ -9,30 +9,47 @@ var player = {
 	},
 
 	/**
-	 * Move a player to the goal they are attacking
-	 */
-	moveToGoal: ( plyr ) => { 
-		player.moveToPoint( plyr, 600, 80 )
-	},
-
-	/**
-	 * Move a player towards the ball.
+	 * Move a player to the mouse pointer location
 	 */
 	moveToBall: ( plyr ) => { 
 		player.moveToPoint( plyr, ball.x, ball.y )
 	},
 
 	/**
-	 * Move a player back to their origin point.
+	 * Determine a player's next action.
 	 */
-	moveToOrigin: ( plyr ) => { 
+	nextAction: ( plyr ) => {
+		// If we're playing the match then we should work out what the positions are.
+		if ( match.state === match.states.PLAYING ) {
+			tactic.execute( plyr )
+		}
+		
 		player.moveToPoint( plyr, plyr.originX, plyr.originY )
+	},
+
+	/**
+	 * Stand the player still.
+	 */
+	stand: ( plyr, obj ) => {
+		plyr.originX = plyr.x
+		plyr.originY = plyr.y
+		plyr.deltaX = 0
+		plyr.deltaY = 0
+
+		plyr.timer = plyr.baseClock
 	},
 
 	/**
 	 * Move a player towards a stated point.
 	 */
-	moveToPoint: ( plyr, x, y ) => { 	
+	moveToPoint: ( plyr, x, y, setOrigin = false ) => { 	
+		if ( !plyr ) { return }
+
+		if ( setOrigin ) {
+			plyr.originX = x
+			plyr.originY = y
+		}
+
 		// calculate distance to new point
 		let distX = x - plyr.x 
 		let distY = y - plyr.y
@@ -82,8 +99,6 @@ var player = {
 			} else {
 				player.moveToMousePointer( teams.byId[player.activePlayer] )
 			}
-		} else if ( input.latches['z'] ) {
-			player.moveToGoal( teams.byId[player.activePlayer] )
 		} 
 		
 		for ( let plyr of teams.all ) {
@@ -98,7 +113,7 @@ var player = {
 
 			// If the player has no timer then move them to an origin point
 			if ( plyr.timer < 1 ) { //&& plyr.id !== player.activePlayer ) {
-				player.moveToOrigin( plyr )
+				player.nextAction( plyr )
 			}
 
 			if ( plyr.timer > 0 ) {
