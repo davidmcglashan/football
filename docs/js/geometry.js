@@ -112,6 +112,16 @@ var geometry = {
 	},
 
 	/**
+	 * Find the nearest opponent to this player.
+	 */
+	nearestOpponent: ( plyr ) => {
+		if ( plyr.alignment === teams.alignment.HOME ) {
+			return geometry.nearestAwayPlayer( plyr.x, plyr.y )
+		}
+		return geometry.nearestHomePlayer( plyr.x, plyr.y )
+	},
+
+	/**
 	 * Find the nearest home player to the the passed in coords
 	 */
 	nearestHomePlayer: ( x, y ) => {
@@ -150,6 +160,6 @@ var geometry = {
 			}
 		}
 
-		return nearest
+		return { player: nearest, distance: distance }
 	}
 };

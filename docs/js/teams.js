@@ -51,10 +51,10 @@ var teams = {
 		)
 
 		// Two teams of eleven
-		for ( let i=1; i<2; i++) {
+		for ( let i=1; i<5; i++) {
 			teams.home.push(
 				{
-					baseClock: random.get( 1000,1500 ),
+					baseClock: random.get( 500,1500 ),
 					alignment: teams.alignment.HOME,
 					id: `-home-${i}`,
 					x: -500 + (i*50),
@@ -68,13 +68,12 @@ var teams = {
 					timer: 1,
 					offsetX: -11,
 					offsetY: -42,
-					tactic: tactic.leftback,
 					squadNo: i+1
 				}
 			)
 			teams.away.push(
 				{
-					baseClock: random.get( 1000,1500 ),
+					baseClock: random.get( 500,1500 ),
 					alignment: teams.alignment.AWAY,
 					id: `-away-${i}`,
 					x: 0 - (i*50),
@@ -88,11 +87,19 @@ var teams = {
 					timer: 1,
 					offsetX: -11,
 					offsetY: -42,
-					tactic: tactic.leftback,
 					squadNo: i+1
 				}
 			)		
 		}
+
+		teams.home[1].tactic = tactic.left_back
+		teams.home[2].tactic = tactic.left_centre_back
+		teams.home[3].tactic = tactic.right_centre_back
+		teams.home[4].tactic = tactic.right_back
+		teams.away[1].tactic = tactic.left_back
+		teams.away[2].tactic = tactic.left_centre_back
+		teams.away[3].tactic = tactic.right_centre_back
+		teams.away[4].tactic = tactic.right_back
 
 		// Cache an array of quick access to all players.
 		let arr = []
@@ -133,7 +140,7 @@ var teams = {
 	 * Line up the teams in kick off positions
 	 */
 	kickOff: () => {
-		for ( let i=1; i<2; i++) {
+		for ( let i=1; i<5; i++) {
 			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 1400

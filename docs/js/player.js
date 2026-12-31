@@ -5,14 +5,29 @@ var player = {
 	 * Move a player to the mouse pointer location
 	 */
 	moveToMousePointer: ( plyr ) => { 
-		player.moveToPoint( plyr, input.mouse.x - input.pitch.x, input.mouse.y - input.pitch.y )
+		player.moveToPoint( plyr, input.mouse.x - input.pitch.x, input.mouse.y - input.pitch.y, true )
 	},
 
 	/**
-	 * Move a player to the mouse pointer location
+	 * Move a player to the ball's current location
 	 */
 	moveToBall: ( plyr ) => { 
 		player.moveToPoint( plyr, ball.x, ball.y )
+	},
+
+	/**
+	 * Move a player to position which places the player between the ball and the goal
+	 */
+	trackBall: ( plyr ) => { 
+		let dx = ( geometry.pitch.CENTRE_OF_GOAL - ball.x ) / 2
+		player.moveToPoint( plyr, geometry.pitch.CENTRE_OF_GOAL-dx, ball.y/1.25 )
+	},
+
+	/**
+	 * Move a player to position which tracks the ball's y position.
+	 */
+	trackBallY: ( plyr ) => { 
+		player.moveToPoint( plyr, plyr.originX, ball.y/1.25 )
 	},
 
 	/**
@@ -22,9 +37,9 @@ var player = {
 		// If we're playing the match then we should work out what the positions are.
 		if ( match.state === match.states.PLAYING ) {
 			tactic.execute( plyr )
+		} else {
+			player.moveToPoint( plyr, plyr.originX, plyr.originY )
 		}
-		
-		player.moveToPoint( plyr, plyr.originX, plyr.originY )
 	},
 
 	/**
@@ -36,7 +51,7 @@ var player = {
 		plyr.deltaX = 0
 		plyr.deltaY = 0
 
-		plyr.timer = plyr.baseClock
+		plyr.timer = 500
 	},
 
 	/**
@@ -87,9 +102,9 @@ var player = {
 		
 		// If there's no active player then find one.
 		if ( player.activePlayer === null ) {
-			let plyr = geometry.nearestHomePlayer( ball.x, ball.y )
-			if ( plyr ) {
-				player.activePlayer = plyr.id
+			let nearest = geometry.nearestHomePlayer( ball.x, ball.y )
+			if ( nearest ) {
+				player.activePlayer = nearest.player.id
 			}
 		}
 		

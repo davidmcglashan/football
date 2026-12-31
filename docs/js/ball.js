@@ -66,6 +66,9 @@ var ball = {
 		let offsetY = ball.viewport.getBoundingClientRect().height/2
 		ball.viewport.scrollTop = ball.y - offsetY
 
+		let third = ball.whichThird( teams.alignment.HOME )
+		let elem = document.getElementById( '-data' )
+		elem.innerHTML = third
 	},
 
 	move: () => {
@@ -311,8 +314,6 @@ var ball = {
 	increaseHeight: () => {
 		ball.z += 0.2
 		ball.subjectToGravity = false
-		let elem = document.getElementById( '-data' )
-		elem.innerHTML = ball.x + ',' + ball.y + ',' + ball.z
 	},
 	
 	/**
