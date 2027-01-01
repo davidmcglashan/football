@@ -68,7 +68,7 @@ var ball = {
 
 		let third = ball.whichThird( teams.alignment.HOME )
 		let elem = document.getElementById( '-data' )
-		elem.innerHTML = third
+		elem.innerHTML = third + ' - ' + ball.playerId
 	},
 
 	move: () => {
@@ -324,6 +324,35 @@ var ball = {
 		ball.kick( -0.3, 0, x, y )
 	},
 	*/
+
+	wasKicked: ( plyr, x, y, power, height ) => {
+		// First we calculate distance to new point.
+		let distX = ball.x - x
+		let distY = ball.y - y
+
+		// scale x & y distances to get deltas
+		let dist = Math.sqrt( ( distX * distX )  + ( distY * distY ) )
+		let dx = distX / dist
+		let dy = distY / dist
+
+		// Calculate deltas for the ball
+		ball.deltaX = power * dx
+		ball.deltaY = power * dy
+		ball.deltaZ = height
+		ball.z = 0.01
+		
+		// Work out where on the top goal line this ball will go out and
+		// mark this as the destination for the goalkeeper to consider.
+		ball.destinationY = plyr.alignment === teams.alignment.HOME ? geometry.pitch.TOP_GOAL_LINE : geometry.pitch.BOTTOM_GOAL_LINE
+		let ratio = distX / distY
+		let newX = (ball.y - ball.destinationY ) * ratio
+		ball.destinationX = ball.x - newX
+		
+		// move the marker to this location
+		let elem = document.getElementById( '-marker' )
+		elem.style.left = `${ball.destinationX + ball.offsetX}px`
+		elem.style.top = `${ball.destinationY + ball.offsetY}px`
+	},
 
 	/**
 	 * Shoots the ball

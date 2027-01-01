@@ -45,13 +45,56 @@ var player = {
 	/**
 	 * Stand the player still.
 	 */
-	stand: ( plyr, obj ) => {
+	stand: ( plyr ) => {
 		plyr.originX = plyr.x
 		plyr.originY = plyr.y
 		plyr.deltaX = 0
 		plyr.deltaY = 0
 
 		plyr.timer = 500
+	},
+
+	/**
+	 * Dribble with the ball for a short distance
+	 */
+	dribble: ( plyr ) => {
+		let dx = geometry.pitch.CENTRE_OF_GOAL
+		let dy = plyr.alignment === teams.alignment.HOME ? geometry.pitch.TOP_GOAL_LINE : geometry.pitch.BOTTOM_GOAL_LINE
+		player.moveToPoint( plyr, dx,dy, true )
+	},
+
+	/**
+	 * Pass the ball to the nearest player
+	 */
+	pass: ( plyr ) => {
+		let nearest = geometry.nearestTeamMate( plyr )
+		if ( !nearest ) {
+			return
+		}
+		
+		ball.wasKicked( plyr, nearest.player.x, nearest.player.y, -0.5, 0 )
+
+		// Stop the player
+		ball.playerId = null
+		plyr.deltaX = 0
+		plyr.deltaY = 0
+		plyr.timer = 0
+		plyr.ignoreTimer = 1000
+	},
+
+	/**
+	 * Hoof the ball
+	 */
+	hoof: ( plyr ) => {
+		let dy = plyr.alignment === teams.alignment.HOME ? geometry.pitch.TOP_GOAL_LINE : geometry.pitch.BOTTOM_GOAL_LINE
+		ball.wasKicked( plyr, plyr.x, dy, -0.7, -1 )
+		
+		// Stop the player
+		ball.playerId = null
+		plyr.deltaX = 0
+		plyr.deltaY = 0
+		plyr.timer = 0
+		plyr.ignoreTimer = 1000
 	},
 
 	/**

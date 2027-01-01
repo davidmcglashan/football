@@ -13,9 +13,9 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT:		{ position: 1, origin: { x: 0.2, y: 0.2 } },
-			MT:		{ position: 1, origin: { x: 0.2, y: 0.4 } },
-			AT:		{ position: 1, origin: { x: 0.2, y: 0.5 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
 		},
 
 		noPossession: {
@@ -42,9 +42,9 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT:		{ position: 1, origin: { x: 0.4, y: 0.2 } },
-			MT:		{ position: 1, origin: { x: 0.4, y: 0.4 } },
-			AT:		{ position: 1, origin: { x: 0.4, y: 0.5 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
 		},
 
 		noPossession: {
@@ -71,9 +71,9 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT:		{ position: 1, origin: { x: 0.6, y: 0.2 } },
-			MT:		{ position: 1, origin: { x: 0.6, y: 0.4 } },
-			AT:		{ position: 1, origin: { x: 0.6, y: 0.5 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
 		},
 
 		noPossession: {
@@ -102,9 +102,9 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT:		{ position: 1, origin: { x: 0.8, y: 0.2 } },
-			MT:		{ position: 1, origin: { x: 0.8, y: 0.4 } },
-			AT:		{ position: 1, origin: { x: 0.8, y: 0.5 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
 		},
 
 		noPossession: {
@@ -122,28 +122,21 @@ var tactic = {
 	 * Execute the tactic of the passed in player.
 	 */
 	execute: ( plyr ) => {
+		// Don't do home just yet.
+		if ( plyr.alignment === teams.alignment.HOME ) { return }
+
 		// Who is in posession of the ball?
+		let pt = null
 		if ( ball.playerId === plyr.id ) {
-			tactic.executeIndividualPossession( plyr )
+			pt = plyr.tactic.individualPossession
 		} else if ( match.possession === plyr.alignment ) {
-			tactic.executeTeamPossession( plyr )
+			pt = plyr.tactic.teamPossession
 		} else {
-			tactic.executeNoPossession( plyr )
+			pt = plyr.tactic.noPossession
 		}
-	},
 
-	executeIndividualPossession: ( plyr ) => {
-		// console.log( 'indi', plyr.id ) 
-	},
-
-	executeTeamPossession: ( plyr ) => {
-		// console.log( 'team', plyr.id ) 
-	},
-
-	executeNoPossession: ( plyr ) => { 
 		// Gather the tokens we'll use to find the tactic object
 		let tt = null
-
 		let third = ball.whichThird( plyr.alignment )
 		let wing = ball.whichWing( plyr.alignment )
 		
@@ -158,29 +151,29 @@ var tactic = {
 		// Get the tactic object based on the precedence rules
 		// If that nearest player is in possession we might have a case for that?
 		if ( nearest.player.id === ball.playerId ) {
-			tt = plyr.tactic.noPossession[`${third}_${opposition}B`]
+			tt = pt[`${third}_${opposition}B`]
 		} else {
-			tt = plyr.tactic.noPossession[`${third}_${opposition}`]
+			tt = pt[`${third}_${opposition}`]
 		}
 
 		// No tactic found, so just try the pitch third on its own.
 		if ( !tt ) {
-			tt = plyr.tactic.noPossession[third]
+			tt = pt[third]
 		}
 
 		// Make a random stab at one its rules and execute it.
 		let rule = random.weighted( tt )
-		tactic.executeRule( plyr, { rule:rule, params:tt[rule] } )
-	},
+		let params = tt[rule]
 
-	/**
-	 * Have the player do the thing that the rule states it should.
-	 */
-	executeRule: ( plyr, obj ) => {
-		switch ( obj.rule ) {
+		if ( rule === undefined ) {
+			console.log( 'undefined rule', plyr.id, third, wing, opposition )
+			return
+		}
+
+		switch ( rule ) {
 			// Stand and do nothing!
 			case 'stand':
-				player.stand( plyr, obj )
+				player.stand( plyr )
 				break
 			
 			// Move towards the ball.
@@ -198,15 +191,33 @@ var tactic = {
 				player.trackBallY( plyr )
 				break
 			
+			// Track the ball
+			case 'dribble':
+				player.dribble( plyr )
+				break
+			
+			// Pass the ball
+			case 'pass':
+				player.pass( plyr )
+				break
+			
+			// Hoof the ball
+			case 'hoof':
+				player.hoof( plyr )
+				break
+			
 			// Move to the position defined in the rule.
 			case 'position':
 				player.moveToPoint( 
 					plyr, 
-					geometry.pitch.RIGHT_OF_PITCH*obj.params.x, 
-					geometry.pitch.BOTTOM_OF_PITCH*obj.params.y,
+					geometry.pitch.RIGHT_OF_PITCH*params.x, 
+					geometry.pitch.BOTTOM_OF_PITCH*params.y,
 					true
 				)
 				break
+
+			default:
+				console.log( 'no outcome for', rule, plyr.id, third, wing, opposition )
 		}
 	},
 };

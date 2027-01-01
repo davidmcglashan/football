@@ -122,6 +122,17 @@ var geometry = {
 	},
 
 	/**
+	 * Find the nearest team mate to this player.
+	 */
+	nearestTeamMate: ( plyr ) => {
+		return geometry.nearestPlayer( 
+			plyr.x, plyr.y,
+		 	(plyr.alignment === teams.alignment.HOME ? teams.home : teams.away),
+			plyr.id
+		)
+	},
+
+	/**
 	 * Find the nearest home player to the the passed in coords
 	 */
 	nearestHomePlayer: ( x, y ) => {
@@ -138,7 +149,7 @@ var geometry = {
 	/**
 	 * Find the nearest player of any team to the the passed in coords
 	 */
-	nearestPlayer: ( x, y, plyrs = teams.all ) => {
+	nearestPlayer: ( x, y, plyrs = teams.all, notThisId = '' ) => {
 		let distance = 100000000
 		let nearest = null
 
@@ -154,12 +165,15 @@ var geometry = {
 			let d = dx*dx + dy*dy
 
 			// Is this closer than the previous?
-			if ( d < distance ) {
+			if ( d < distance && plyr.id != notThisId ) {
 				distance = d
 				nearest = plyr
 			}
 		}
 
-		return { player: nearest, distance: distance }
+		if ( nearest ) {
+			return { player: nearest, distance: distance }
+		}
+		return null
 	}
 };
