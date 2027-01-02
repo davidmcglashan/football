@@ -51,7 +51,7 @@ var player = {
 		plyr.deltaX = 0
 		plyr.deltaY = 0
 
-		plyr.timer = 500
+		plyr.actionTimer = 500
 	},
 
 	/**
@@ -78,7 +78,7 @@ var player = {
 		ball.playerId = null
 		plyr.deltaX = 0
 		plyr.deltaY = 0
-		plyr.timer = 0
+		plyr.actionTimer = 0
 		plyr.ignoreTimer = 1000
 	},
 
@@ -93,7 +93,7 @@ var player = {
 		ball.playerId = null
 		plyr.deltaX = 0
 		plyr.deltaY = 0
-		plyr.timer = 0
+		plyr.actionTimer = 0
 		plyr.ignoreTimer = 1000
 	},
 
@@ -149,9 +149,8 @@ var player = {
 		plyr.deltaY = distY / time
 		plyr.face = geometry.getFace( plyr.deltaX, plyr.deltaY )
 
-		// Set the player's timer to the value of time, or their base clock, which ever
-		// is the smallest. When this runs out the player will re-evaluate.
-		plyr.timer = Math.min( time, plyr.baseClock )
+		// Set the player's timer to the value of time to let them complete the move.
+		plyr.actionTimer = time
 	},
 
 	update: ( delta ) => {
@@ -186,15 +185,15 @@ var player = {
 			}
 
 			// If the player has no timer then move them to an origin point
-			if ( plyr.timer < 1 ) { //&& plyr.id !== player.activePlayer ) {
+			if ( plyr.actionTimer < 1 ) { //&& plyr.id !== player.activePlayer ) {
 				player.nextAction( plyr )
 			}
 
-			if ( plyr.timer > 0 ) {
+			if ( plyr.actionTimer > 0 ) {
 				// Update the model values to their new positions
 				plyr.x = plyr.x + plyr.deltaX*delta
 				plyr.y = plyr.y + plyr.deltaY*delta
-				plyr.timer -= delta
+				plyr.actionTimer -= delta
 				
 				// Move the sprite's position.
 				let div = document.getElementById( plyr.id )

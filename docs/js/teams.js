@@ -144,36 +144,36 @@ var teams = {
 			let plyr = teams.byId[`-home-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 1400
-			plyr.timer = 1
+			plyr.actionTimer = 1
 			
 			plyr = teams.byId[`-away-${i}`]
 			plyr.originX = 100 + i*200
 			plyr.originY = 400
-			plyr.timer = 1
+			plyr.actionTimer = 1
 		}
 
 		// for ( let i=5; i<8; i++) {
 		// 	let plyr = teams.byId[`-home-${i}`]
 		// 	plyr.originX =  100 + (i-4)*250
 		// 	plyr.originY = 1200
-		// 	plyr.timer = 1
+		// 	plyr.actionTimer = 1
 
 		// 	plyr = teams.byId[`-away-${i}`]
 		// 	plyr.originX =  100 + (i-4)*250
 		// 	plyr.originY = 600
-		// 	plyr.timer = 1	
+		// 	plyr.actionTimer = 1	
 		// }
 
 		// for ( let i=8; i<11; i++) {
 		// 	let plyr = teams.byId[`-home-${i}`]
 		// 	plyr.originX = 200 + (i-7)*200
 		// 	plyr.originY = 910
-		// 	plyr.timer = 1
+		// 	plyr.actionTimer = 1
 
 		// 	plyr = teams.byId[`-away-${i}`]
 		// 	plyr.originX = 100 + (i-7)*250
 		// 	plyr.originY = i === 9 ? 750 : 800
-		// 	plyr.timer = 1	
+		// 	plyr.actionTimer = 1	
 		// }
 	},
 };

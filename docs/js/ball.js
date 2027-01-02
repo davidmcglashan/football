@@ -425,7 +425,7 @@ var ball = {
 		ball.playerId = null
 		pl.deltaX = 0
 		pl.deltaY = 0
-		pl.timer = 0
+		pl.actionTimer = 0
 		pl.ignoreTimer = 1000
 	},
 
