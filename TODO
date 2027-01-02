@@ -1,15 +1,24 @@
-- what is happening when the ball does its bobble-bounce thing? 
-- away team is not good at going to get the ball
-- cross
+- queues
+  - each player has a queue (usually short) of things to do
+	- { type: thing_to_do, duration: X }
+	  - some types will ignore duration
+    - queue is empty? Do an evaluation, add outcome to queue
+	- player finishes action to exclusion of everything else - we'll do interuptions later
+    - all move operations consider face attr and insert a delay if the player needs to turn
+    - anyone kicking the ball reduces all player timers to a short reaction time, then a re-evaluation occurs
+
 - tackle
-- passing
+  - four new tackle sprites
+  - four new lying down sprites
+  - random to stop the ball and change its delta
+  - tackling player remains down for a short time
+  - tackled player overruns or falls over 
+- improve passing
   - look forward
   - look sideways
   - look backwards
   - dribble
-- each player is a cylinder and player's can't enter each other
-- build two teams of 11 w/ random attributes
-- headers
+- cross
 
 - tactics system
   - IP - individual possession
@@ -31,6 +40,22 @@
   - dives as the ball approaches quickly
     - high dive, low dive, medium dive
   - facing away
+
+- later
+  - player sprite determined by 
+    - face attr
+	- speed & animation
+	- action: eg. tackle, lying down
+  - what is happening when the ball does its bobble-bounce thing? 
+  - each player is a cylinder and player's can't enter each other
+  - build two teams of 11 w/ random attributes
+  - headers
+  - player attributes contribute to random events
+  - fouls
+  - throw ins
+  - kick ins
+  - goals
+
 
 - graphics
   - minimum width of pitch
