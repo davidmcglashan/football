@@ -66,9 +66,8 @@ var ball = {
 		let offsetY = ball.viewport.getBoundingClientRect().height/2
 		ball.viewport.scrollTop = ball.y - offsetY
 
-		let third = ball.whichThird( teams.alignment.HOME )
 		let elem = document.getElementById( '-data' )
-		elem.innerHTML = third + ' - ' + ball.playerId
+		elem.innerHTML = ball.whichThird( teams.alignment.HOME ) + ' - ' + ball.whichWing( teams.alignment.HOME ) + ' - ' + ball.playerId
 	},
 
 	move: () => {
@@ -469,10 +468,12 @@ var ball = {
 	whichWing: ( alignment ) => {
 		if ( ball.x < geometry.pitch.LEFT_WING ) {
 			return alignment === teams.alignment.HOME ? geometry.wings.LEFT : geometry.wings.RIGHT
-		} else if ( ball.y > geometry.pitch.RIGHT_WING ) {
+		} else if ( ball.x > geometry.pitch.RIGHT_WING ) {
 			return alignment === teams.alignment.HOME ? geometry.wings.RIGHT : geometry.wings.LEFT
+		} else if ( ball.x < geometry.pitch.CENTRE_OF_GOAL ) {
+			return alignment === teams.alignment.HOME ? geometry.wings.CENTRE_LEFT : geometry.wings.CENTRE_RIGHT
 		} else {
-			return geometry.wings.CENTRE
+			return alignment === teams.alignment.HOME ? geometry.wings.CENTRE_RIGHT : geometry.wings.CENTRE_LEFT
 		}
 	} 
 };

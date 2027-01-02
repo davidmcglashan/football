@@ -98,6 +98,22 @@ var player = {
 	},
 
 	/**
+	 * 
+	 */
+	reOrigin: ( plyr, params ) => {
+		let dx = geometry.pitch.RIGHT_OF_PITCH*params.x
+		let dy = geometry.pitch.BOTTOM_OF_PITCH - geometry.pitch.BOTTOM_OF_PITCH*params.y
+
+		// Invert this position for the away team.
+		if ( plyr.alignment === teams.alignment.AWAY ) {
+			dx = geometry.pitch.RIGHT_OF_PITCH - dx
+			dy = geometry.pitch.BOTTOM_OF_PITCH - dy
+		}
+
+		player.moveToPoint( plyr, dx, dy, true )
+	},
+
+	/**
 	 * Move a player towards a stated point.
 	 */
 	moveToPoint: ( plyr, x, y, setOrigin = false ) => { 	

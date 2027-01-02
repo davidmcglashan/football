@@ -1,47 +1,36 @@
 - what is happening when the ball does its bobble-bounce thing? 
-- why does the ball teleport sometimes?
+- away team is not good at going to get the ball
+- cross
+- tackle
+- passing
+  - look forward
+  - look sideways
+  - look backwards
+  - dribble
+- each player is a cylinder and player's can't enter each other
+- build two teams of 11 w/ random attributes
+- headers
 
-- next
-  - build two teams of 11 w/ random attributes
-  - each player performs an upadte() depending on their position, posession etc.
-    - every player moves until their clock runs out
-	  - they re-evaluate and set a new clock: base timer + random()
-	  - each player has a tactic:{} attr
-	    - IP - individual possession
-		- TP - team possession
-		- NP - not in possession (no overall possession looks to player nearest ball)
-		- DT - ball in defensive third
-		- MT - ball in middle third
-		- AT - ball in attacking third
-		- LW - ball on left wing
-		- RW - ball on right wing
-		- CW - ball in central area
-		- XO - close opposition
-		- NO - near opposition
-		- FO - far opposition
-	    - give weights or values to various outcomes:
-		  - IPDT => hoof: 10, pass: 3, dribble: 2
-		  - TPDT => wingPosition: 10%, linePosition: 20%
-		  - NPDTXO => tackle: 8, press: 2
-		  - IPATFO => headToGoal: 1
-		  - IPATNO => headToGoal: 1, shoot: 1
-		  - IPATXO => headToGoal: 1, shoot: 3
-  - defenders 
-    - track the ball at a given %age y and a positional x-value
-	- approach the ball if no one else is nearer
-	- hoof it when they get it
-  - forwards  
-    - track the ball at a high %age y and a positional x-value
-    - approach the ball if no one else is nearer
-	- run with the ball towards goal
-	- shoot if in range
-  - each player is a cylinder and player's can't enter each other
+- tactics system
+  - IP - individual possession
+  - TP - team possession
+  - NP - not in possession (no overall possession looks to player nearest ball)
+  - DT - ball in defensive third
+  - MT - ball in middle third
+  - AT - ball in attacking third
+  - LW - ball on left wing
+  - RW - ball on right wing
+  - CW - ball in central area
+  - XO - close opposition
+  - NO - near opposition
+  - FO - far opposition
 
 - goalkeeper
   - catches and kicks
   - approaches when the ball gets near
   - dives as the ball approaches quickly
     - high dive, low dive, medium dive
+  - facing away
 
 - graphics
   - minimum width of pitch

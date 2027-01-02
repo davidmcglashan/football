@@ -19,7 +19,8 @@ var tactic = {
 		},
 
 		noPossession: {
-			DT: 	{ stand: 1, moveToBall: 1, trackBallY: 1, position: { x: 0.2, y: 0.1, weight: 1 } },
+			DT: 	{ position: { x: 0.2, y: 0.1, weight: 1 } },
+			DT_LW: 	{ trackBallY: 1, moveToBall: 1 },
 			DT_NOB: { moveToBall: 1, trackBall: 1 },
 			DT_XOB: { trackBall: 1, tackle: 1 },
 
@@ -42,13 +43,14 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
-			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
-			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.4, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.4, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.4, y: 0.4 } },
 		},
 
 		noPossession: {
-			DT: 	{ stand: 1, moveToBall: 1, trackBallY: 10, position: { x: 0.4, y: 0.1, weight: 1 } },
+			DT: 	{ position: { x: 0.4, y: 0.1, weight: 1 } },
+			DT_CLW:	{ trackBallY: 1, moveToBall: 1 },
 			DT_NOB: { trackBall: 1 },
 			DT_XOB: { trackBall: 1 },
 
@@ -71,15 +73,14 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
-			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
-			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.6, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.6, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.6, y: 0.4 } },
 		},
 
 		noPossession: {
-			DT: 	{ stand: 1, moveToBall: 1, trackBallY: 10, position: { x: 0.6, y: 0.1, weight: 1 } },
-//			DT_NOB: { moveToBall: 1, trackBall: 100 },
-//			DT_XOB: { trackBall: 1, tackle: 1 },
+			DT: 	{ position: { x: 0.6, y: 0.1, weight: 1 } },
+			DT_CRW: { trackBallY: 1, moveToBall: 1 },
 			DT_NOB: { trackBall: 1 },
 			DT_XOB: { trackBall: 1 },
 
@@ -102,13 +103,14 @@ var tactic = {
 		},
 
 		teamPossession: {
-			DT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.1 } },
-			MT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.2 } },
-			AT: 	{ stand: 2, position: { weight: 1, x: 0.2, y: 0.4 } },
+			DT: 	{ stand: 2, position: { weight: 1, x: 0.8, y: 0.1 } },
+			MT: 	{ stand: 2, position: { weight: 1, x: 0.8, y: 0.2 } },
+			AT: 	{ stand: 2, position: { weight: 1, x: 0.8, y: 0.4 } },
 		},
 
 		noPossession: {
-			DT: 	{ stand: 1, moveToBall: 1, trackBallY: 1, position: { x: 0.8, y: 0.1, weight: 1 } },
+			DT: 	{ position: { x: 0.8, y: 0.2, weight: 1 } },
+			DT_RW: 	{ trackBallY: 1, moveToBall: 1 },
 			DT_NOB: { moveToBall: 1, trackBall: 1 },
 			DT_XOB: { trackBall: 1, tackle: 1 },
 
@@ -208,12 +210,7 @@ var tactic = {
 			
 			// Move to the position defined in the rule.
 			case 'position':
-				player.moveToPoint( 
-					plyr, 
-					geometry.pitch.RIGHT_OF_PITCH*params.x, 
-					geometry.pitch.BOTTOM_OF_PITCH*params.y,
-					true
-				)
+				player.reOrigin( plyr, params )
 				break
 
 			default:

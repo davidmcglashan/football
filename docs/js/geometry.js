@@ -37,7 +37,8 @@ var geometry = {
 
 	wings: { 
 		LEFT: 'LW',
-		CENTRE: 'CW',
+		CENTRE_LEFT: 'CLW',
+		CENTRE_RIGHT: 'CRW',
 		RIGHT: 'RW'
 	},
 
